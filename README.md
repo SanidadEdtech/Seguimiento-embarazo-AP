@@ -3,7 +3,7 @@
 **Guía práctica interactiva con carácter formativo para enfermería**
 SanidadEdTech (Vera López)
 
-🔗 **Abrir la guía:** https://sanidadedtech.github.io/Seguimiento-embarazo-AP/
+🔗 **Abrir la guía:** https://embarazoap.sanidadedtech.es
 
 ---
 
@@ -27,13 +27,15 @@ Está pensada para **alumnado de enfermería y de FP sanitaria** (con casos simu
 | **Resultados y 11-13+6 SG** | Interpretación de la analítica del 1er trimestre, ecografía, cribado combinado, riesgo de preeclampsia y de feto pequeño |
 | **16-18 SG** | Seguimiento, auscultación fetal, reevaluación de preeclampsia y pruebas pendientes |
 | **24-28 SG** | Altura uterina, movimientos fetales, EPDS, O'Sullivan, anemia, anti-D y vacunación |
+| **Control no realizado** | Si la gestante se ha saltado citas o llega tarde: qué le falta para su semana, qué se recupera hoy y qué alternativa hay |
 | **Analíticas** | Qué pedir en cada trimestre y valores que hacen actuar |
+| **Urgencias obstétricas** | Qué valorar desde AP ante sangrado, dolor, sospecha de preeclampsia, rotura de bolsa, vómitos (escala PUQE) y valores analíticos normales en la gestante |
 | **Exploración física** | Qué explorar cada semana, cómo auscultar el latido fetal y altura del fondo uterino |
 | **Calculadoras** | Edad gestacional, FPP (Naegele y por LCC), IMC y ganancia de peso, TAM, cafeína, UBE, paquetes-año y conversión de unidades |
 
 ### Escalas y cuestionarios que se puntúan solos
 
-EPDS (Edimburgo) · Preguntas de Whooley · GAD-2 · Test de Fagerström · Test de Richmond · AUDIT-C · T-ACE · ASSIST (preguntas 1 y 2) · Factores de riesgo de TVP, DMG, preeclampsia y feto pequeño para la edad gestacional
+EPDS (Edimburgo) · Preguntas de Whooley · PUQE · GAD-2 · Test de Fagerström · Test de Richmond · AUDIT-C · T-ACE · ASSIST (preguntas 1 y 2) · Factores de riesgo de TVP, DMG, preeclampsia y feto pequeño para la edad gestacional
 
 ### Informe para la historia de salud
 
@@ -60,6 +62,7 @@ Al activarlo aparecen explicaciones, referencias al Proceso Asistencial y biblio
 - Burns E et al. Brief screening questionnaires to identify problem drinking during pregnancy: a systematic review. *Addiction.* 2010. doi:10.1111/j.1360-0443.2009.02842.x
 - O'Doherty L et al. Screening women for intimate partner violence in healthcare settings. *Cochrane Database Syst Rev.* 2015. doi:10.1002/14651858.CD007007.pub3
 - Rolnik DL et al. Aspirin versus placebo in pregnancies at high risk for preterm preeclampsia. *N Engl J Med.* 2017. doi:10.1056/NEJMoa1704559
+- García Jiménez V (coord.) et al. *Urgencias Gineco-Obstétricas. Mini manual. Guía del residente.* Complejo Hospitalario de Toledo. Barcelona: J&C Ediciones Médicas; 2021.
 - Robinson HP, Fleming JE. A critical evaluation of sonar "crown-rump length" measurements. *Br J Obstet Gynaecol.* 1975. doi:10.1111/j.1471-0528.1975.tb00710.x
 
 La bibliografía completa está en el modo docente de la guía.
