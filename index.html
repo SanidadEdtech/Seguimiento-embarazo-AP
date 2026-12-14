@@ -17,6 +17,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.pr-si legend{background:var(--okt);color:var(--ok)}.pr-no legend{background:var(--line)}.pr-no td:first-child{color:var(--mut,#6b5a52);text-decoration:line-through;text-decoration-color:rgba(143,72,48,.45)}
 </style>
 </head>
 <body>
@@ -280,20 +281,24 @@ const C=()=>{
  o.sust=SUST.filter(s=>v('as_'+s)&&v('as_'+s)!=='Nunca').map(s=>s+' ('+v('as_'+s).toLowerCase()+')');
  o.sustVida=A('asVida');
  // pruebas sugeridas
- const pr=[['Glucemia','todas'],['Hemograma','todas'],['Grupo sanguíneo, Rh y Coombs indirecto','todas'],['Proteinuria','todas'],['Urocultivo','todas'],['Serología VIH','todas'],['Serología sífilis','todas'],['HBsAg (VHB)','todas']];
- if(v('vRub')!=='Documentada')pr.push(['Serología rubéola','sin vacunación documentada']);
- if(v('vVar')!=='Documentada'&&v('vVar')!=='Pasó la varicela o el herpes zóster')pr.push(['Serología varicela','sin vacunación ni enfermedad previa documentadas']);
- if(A('vhc').length||A('caMed').includes('Infección por VIH o VHB'))pr.push(['Serología VHC','factores de riesgo']);
+ const pr=[['Glucemia','a todas las gestantes'],['Hemograma','a todas las gestantes'],['Grupo sanguíneo, Rh y Coombs indirecto','a todas las gestantes'],['Proteinuria','a todas las gestantes'],['Urocultivo','a todas las gestantes'],['Serología VIH','a todas las gestantes'],['Serología sífilis','a todas las gestantes'],['HBsAg (VHB)','a todas las gestantes']];
+ const no=[['Serología de toxoplasmosis','no se ofrece de rutina: se dan medidas higiénico-dietéticas']];
+ const yn=(c,a,b)=>c?pr.push(a):no.push(b);
+ yn(v('vRub')!=='Documentada',['Serología rubéola','sin vacunación documentada'],['Serología rubéola','vacunación documentada']);
+ const vOk=v('vVar')==='Documentada'||v('vVar')==='Pasó la varicela o el herpes zóster';
+ yn(!vOk,['Serología varicela','sin vacunación ni enfermedad previa documentadas'],['Serología varicela','vacunación o enfermedad previa documentadas']);
+ yn(A('vhc').length||A('caMed').includes('Infección por VIH o VHB'),['Serología VHC','factores de riesgo'],['Serología VHC','sin factores de riesgo']);
  const ot=A('otras');
- if(ot.some(x=>x.startsWith('Chagas')))pr.push(['Serología Chagas','grupo de riesgo']);
- if(ot.some(x=>x.startsWith('Zika')))pr.push(['Serología Zika','grupo de riesgo']);
- if(ot.some(x=>x.startsWith('CMV')))pr.push(['Serología CMV','contacto frecuente con niños pequeños']);
- if(o.edad!=null&&o.edad<30)pr.push(['Cribado de Chlamydia','menor de 30 años']);
- if(ot.some(x=>x.startsWith('Gonorrea')))pr.push(['Cribado de gonorrea','factores de riesgo']);
- if(ot.some(x=>x.startsWith('Síntomas')))pr.push(['Cribado de Trichomonas','síntomas']);
- if(o.dmg.length)pr.push(["Test de O'Sullivan en el 1er trimestre",'factores de riesgo de DMG']);
- if(o.tir.length)pr.push(['Función tiroidea','factores de riesgo']);
- if(v('cc1t')==='Acepta')pr.push(['PAPP-A y β-hCG libre (CC1T)','acepta el cribado combinado']);
+ yn(ot.some(x=>x.startsWith('Chagas')),['Serología Chagas','grupo de riesgo'],['Serología Chagas','no procede de zona endémica ni tiene otro factor de riesgo']);
+ yn(ot.some(x=>x.startsWith('Zika')),['Serología Zika','grupo de riesgo'],['Serología Zika','sin viaje ni pareja procedente de zona de riesgo']);
+ yn(ot.some(x=>x.startsWith('CMV')),['Serología CMV','contacto frecuente con niños pequeños'],['Serología CMV','no se ofrece de rutina: sin contacto frecuente con niños pequeños']);
+ if(o.edad!=null)yn(o.edad<30,['Cribado de Chlamydia','menor de 30 años'],['Cribado de Chlamydia','30 años o más, sin indicación']);
+ yn(ot.some(x=>x.startsWith('Gonorrea')),['Cribado de gonorrea','factores de riesgo'],['Cribado de gonorrea','sin factores de riesgo']);
+ yn(ot.some(x=>x.startsWith('Síntomas')),['Cribado de Trichomonas','síntomas'],['Cribado de Trichomonas','sin síntomas']);
+ yn(o.dmg.length,["Test de O'Sullivan en el 1er trimestre",'factores de riesgo de DMG: '+lo(o.dmg.join(', '))],["Test de O'Sullivan en el 1er trimestre",'sin factores de riesgo de DMG: se hará el cribado universal entre las 24 y 28 SG']);
+ yn(o.tir.length,['Función tiroidea','factores de riesgo'],['Función tiroidea','sin factores de riesgo']);
+ const cc=v('cc1t');yn(cc==='Acepta',['PAPP-A y β-hCG libre (CC1T)','acepta el cribado combinado'],['PAPP-A y β-hCG libre (CC1T)',cc==='Rechaza'?'rechaza el cribado combinado':cc==='Lo piensa'?'pendiente de su decisión: añadir si acepta':'decisión sobre el cribado combinado sin registrar']);
+ o.prNoInd=no;
  o.pr=pr;o.prSel=pr.filter(x=>!A('prNo').includes(x[0]));
  return o;
 };
@@ -417,9 +422,10 @@ const STEPS=[
  ${fs('Infecciones con cribado selectivo',`${grp('vhc','Factores de riesgo de VHC',VHC)}${grp('otras','Otros grupos de riesgo',OTRAS)}`)}
  ${fs('Necesidad de cuidados adicionales',out('ca'))}
  ${doc('Los factores automáticos salen de lo que ya registraste: edad mayor de 35 años, paridad de 3 o más, fumadora, IMC de 30 o más y embarazo múltiple (TVP); IMC de 30 o más y glucemia basal alterada, de 100 a 125 mg/dL (DMG); 3 o más abortos (tiroides). Los grupos de alta prevalencia de DM que cita el Proceso son el sudeste asiático (India, Pakistán, Bangladés), población caribeña negra, Oriente Medio y población de origen latinoamericano.')}`},
- {t:'Pruebas',h:()=>{const c=C();return `<h2>Pruebas de laboratorio</h2><p class="lead">A realizar preferiblemente entre las 9 y 11 SG (actividad 3.14). La lista se ajusta a los riesgos registrados; desmarca lo que no solicites.</p>
+ {t:'Pruebas',h:()=>{const c=C();return `<h2>Pruebas de laboratorio</h2><p class="lead">A realizar preferiblemente entre las 9 y 11 SG (actividad 3.14). Con los datos que has registrado, la guía separa lo que hay que pedir de lo que no está indicado ahora. Desmarca lo que finalmente no solicites.</p>
  ${fs('Cribado combinado del 1er trimestre',`${grp('cc1tInfo','',['Se informa del objetivo e implicaciones del CC1T y se facilita el consentimiento informado'])}${rad('cc1t','Decisión',['Acepta','Rechaza','Lo piensa'])}`)}
- ${fs('Solicitud',`<table class="stack"><thead><tr><th>Solicitar</th><th>Motivo</th></tr></thead><tbody>${c.pr.map(([n,m])=>`<tr><td><label class="ch1"><input type="checkbox" data-neg="prNo" value="${esc(n)}" ${A('prNo').includes(n)?'':'checked'}> ${esc(n)}</label></td><td>${esc(m)}</td></tr>`).join('')}</tbody></table>`)}
+ ${fs('Hay que pedir ('+c.pr.length+')',`<table class="stack"><thead><tr><th>Solicitar</th><th>Motivo</th></tr></thead><tbody>${c.pr.map(([n,m])=>`<tr><td><label class="ch1"><input type="checkbox" data-neg="prNo" value="${esc(n)}" ${A('prNo').includes(n)?'':'checked'}> ${esc(n)}</label></td><td>${esc(m)}</td></tr>`).join('')}</tbody></table>`).replace('<fieldset','<fieldset class="pr-si"')}
+ ${fs('No hay que pedir ahora ('+c.prNoInd.length+')',`<table class="stack"><thead><tr><th>Prueba</th><th>Por qué no</th></tr></thead><tbody>${c.prNoInd.map(([n,m])=>`<tr><td>✕ ${esc(n)}</td><td>${esc(m)}</td></tr>`).join('')}</tbody></table>`).replace('<fieldset','<fieldset class="pr-no"')}
  ${doc('No se ofrecen de rutina: toxoplasmosis (se dan medidas higiénicas), CMV (salvo contacto frecuente con niños pequeños), clamidia en mayores de 30 años, gonorrea ni tricomonas sin indicación, ni función tiroidea sin factores de riesgo. Anemia: hemoglobina por debajo de 11 g/dL. Bacteriuria: urocultivo con 100.000 UFC/mL o más.')}`}},
  {t:'Educación',h:()=>`<h2>Educación sanitaria y derivaciones</h2><p class="lead">Recomendaciones del Anexo 1, suplementos y profesionales implicados.</p>
  ${fs('Temas tratados',grp('edu','',EDU)+sigBox())}
@@ -519,7 +525,7 @@ const rep=()=>{
  add(s);
  s='';
  if(A('cc1tInfo').length||v('cc1t'))s+='Se informa sobre el cribado combinado del 1er trimestre'+(v('cc1t')?' ('+(v('cc1t')==='Lo piensa'?'pendiente de decisión':v('cc1t').toLowerCase())+')':'')+'. ';
- if(c.prSel.length)s+='Se solicitan, preferiblemente entre las 9 y 11 SG: '+lst(c.prSel.map(x=>x[0]))+'.';
+ if(c.prSel.length)s+='Se solicitan, preferiblemente entre las 9 y 11 SG: '+lst(c.prSel.map(x=>x[0]))+'.';if(c.prNoInd.length)s+=' No están indicadas por ahora: '+c.prNoInd.map(([n,m])=>lo(n)+' ('+m+')').join('; ')+'.';
  add(s);
  s='';
  if(A('edu').length)s+='Educación sanitaria (Anexo 1): '+lst(A('edu').map(lo))+'. ';
