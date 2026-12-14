@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguimiento de embarazo en atención primaria</title>
+<meta name="claude:search" content="Guía práctica interactiva y formativa sobre el seguimiento del embarazo en atención primaria según el Proceso Asistencial Embarazo, Parto y Puerperio del SSPA. Calendario visual del embarazo, visitas de 8-10, 11-13+6, 16-18 y 24-28 semanas con escalas que puntúan solas, interpretación de analíticas, guía de analíticas por trimestre, exploración física con auscultación fetal y calculadoras, e informe narrativo para copiar. Paleta de rojo ladrillo, rosa, amarillo azufre y canela.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#1c1613);--ink:light-dark(#2a1b14,#f4ece3);--mut:light-dark(#6b574c,#c4b3a6);--red:light-dark(#8f4830,#e8926f);--redink:light-dark(#ffffff,#1c1613);--soft:light-dark(#f8e6e5,#3b2622);--pink:light-dark(#e1aaac,#7a4d4c);--sul:light-dark(#f4f1d2,#2e2b1c);--cin:light-dark(#eec260,#d9a63a);--sul2:light-dark(#eae5b3,#8f8a5c);--line:light-dark(#e6d8cf,#40332c);--panel:light-dark(#fbf9ec,#26201b);--ok:light-dark(#4b6b2a,#acd07f);--okt:light-dark(#eef3e2,#243019);--warn:light-dark(#8a5600,#f0c46a);--warnt:light-dark(#fbf0d2,#33290f);--bad:light-dark(#a8281c,#ff8f80);--badt:light-dark(#f9e1dd,#3d1d18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}h1,main h2{font-family:Syne,system-ui,sans-serif;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+body>header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);overflow:hidden}
+.hw{max-width:1240px;margin:auto;padding:30px 18px 26px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:center}
+.eb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--red)}
+.eb i{width:36px;height:4px;border-radius:2px;background:var(--red)}
+header h1{font-family:Syne,system-ui,sans-serif;font-size:clamp(36px,5.8vw,68px);line-height:.96;letter-spacing:-.025em;font-weight:800;margin:12px 0 0}
+header h1 span{display:block;font-weight:500;letter-spacing:-.02em}
+header p{margin:16px 0 20px;max-width:54ch;color:var(--mut)}
+.hb{display:flex;flex-wrap:wrap;gap:8px}
+.hb button,.tg{min-height:44px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:0 18px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.hb button:hover,.tg:hover{background:var(--soft)}
+.hb #ejemplo{background:var(--red);border-color:var(--red);color:var(--redink)}
+.tg input{width:20px;height:20px;accent-color:var(--red)}
+.art{width:100%;max-width:320px;aspect-ratio:1;justify-self:end}
+.fbar{background:var(--sul);border-bottom:1px solid var(--line)}
+.fbar div{max-width:1240px;margin:auto;padding:10px 18px;font-size:14px}
+.fbar b{color:var(--red)}
+@media(max-width:760px){.hw{grid-template-columns:minmax(0,1fr);gap:8px}.art{order:-1;justify-self:start;max-width:130px}}
+</style>
+<header>
+ <div class="hw">
+  <div>
+   <div class="eb"><i></i>Guía práctica interactiva · Enfermería · SanidadEdTech (Vera López)</div>
+   <h1>Seguimiento de embarazo <span>en atención primaria</span></h1>
+   <p>Visitas de 8-10, 11-13+6, 16-18 y 24-28 SG, analíticas, exploración física y calculadoras. Las escalas y los resultados se interpretan solos y cada visita redacta su informe.</p>
+   <div class="hb">
+    <button id="ejemplo" type="button">Caso de ejemplo</button>
+    <button id="nueva" type="button">Nueva visita</button>
+    <label class="tg"><input type="checkbox" id="docente"> Modo docente</label>
+   </div>
+  </div>
+  <figure class="art" style="margin:0"><svg viewBox="0 0 300 300" width="100%" height="100%" role="img" aria-label="Icono de una mujer embarazada"><circle cx="168" cy="168" r="118" fill="var(--cin)"/><circle cx="208" cy="184" r="54" fill="var(--pink)"/><circle cx="110" cy="232" r="22" fill="var(--sul2)"/><circle cx="146" cy="62" r="25" fill="var(--red)"/><circle cx="121" cy="52" r="13" fill="var(--red)"/><path d="M134 88 C119 103 110 132 112 162 C114 192 122 214 118 246 L114 284 L132 284 L140 250 L146 284 L164 284 L160 246 C176 236 196 220 206 196 C216 170 210 142 186 128 C180 124 176 118 174 112 C172 104 166 96 158 92 Z" fill="var(--red)"/><path d="M142 112 C150 140 160 160 188 172" fill="none" stroke="var(--bg)" stroke-width="7" stroke-linecap="round"/></svg></figure>
+ </div>
+</header>
+<div class="fbar"><div><b>Guía práctica interactiva con carácter formativo.</b> No es un programa ni un software sanitario con finalidad diagnóstica: su finalidad es exclusivamente formativa. Elaborada por SanidadEdTech (Vera López) a partir del Proceso Asistencial Embarazo, Parto y Puerperio (Consejería de Salud y Consumo, Junta de Andalucía, 4ª ed. 2024) y de evidencia de PubMed. No sustituye el juicio clínico, los protocolos de tu centro ni la historia de salud oficial. Revisa siempre el texto antes de registrarlo. Los datos no se guardan: se borran al cerrar o recargar la página.</div></div>
+
+<style>
+.wrap{max-width:1240px;margin:auto;padding:18px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px}
+.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;padding-right:4px}
+nav ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+nav ol ol{margin:4px 0 8px 14px;padding-left:10px;border-left:2px solid var(--line)}
+nav button{width:100%;text-align:left;min-height:44px;border:0;background:transparent;border-radius:10px;padding:8px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;color:var(--mut);font-weight:500}
+nav .vh{color:var(--ink);font-weight:700;justify-content:space-between}
+nav .vh::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);flex:none;opacity:.5}
+nav .vh.on{background:var(--red);color:var(--redink)}
+nav .vh.on::after{transform:rotate(45deg);opacity:1}
+nav button i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;border:2px solid var(--line)}
+nav .st.on{background:var(--soft);color:var(--ink);font-weight:700}
+nav .st.on i{background:var(--red);border-color:var(--red);color:var(--redink)}
+nav .st.done i{border-color:var(--red);color:var(--red)}
+.prog{height:6px;border-radius:9px;background:var(--line);margin:0 0 14px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.mtop,.ov{display:none}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:12px}
+ nav{position:sticky;top:0;z-index:6;background:var(--bg)}main{scroll-margin-top:72px}
+ .mtop{display:flex;align-items:center;gap:12px;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);margin:-18px 0 0}
+ .mtop button{width:auto;min-height:44px;border-radius:999px;border:2px solid var(--red);background:var(--red);color:var(--redink);font-weight:700;padding:0 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;flex:none}
+ .mtop span{font-size:14px;color:var(--mut);line-height:1.3}.mtop b{color:var(--ink);display:block}
+ .side{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);max-height:none;height:100%;z-index:20;background:var(--bg);padding:18px 14px;box-shadow:0 0 40px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .25s;top:0}
+ nav.open .side{transform:none}
+ nav.open .ov{display:block;position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.4)}
+ .shd{display:flex!important}}
+.shd{display:none;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800}
+.shd button{width:44px;min-height:44px;justify-content:center;font-size:24px;color:var(--ink)}
+</style>
+<div class="wrap">
+ <nav id="menu" aria-label="Menú de visitas y pasos"><div class="mtop"><button type="button" id="mbtn" aria-expanded="false" aria-controls="side">&#9776; Menú</button><span id="mlab"></span></div><div class="ov" id="ov"></div><div class="side" id="side"><div class="shd"><span>Visitas</span><button type="button" id="mclose" aria-label="Cerrar menú">&times;</button></div><div class="prog"><span id="pbar"></span></div><ol id="nav"></ol></div></nav>
+ <main>
+
+<style>
+main h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 18px;max-width:70ch}
+fieldset{border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 16px;display:grid;gap:14px}
+legend{font-weight:700;padding:4px 14px;font-size:17px;background:var(--sul);border-radius:999px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.f{display:grid;gap:5px}
+.f>span,.q>p{font-size:14px;font-weight:600;color:var(--mut);margin:0}
+input[type=text],input[type=number],input[type=date],textarea,select{width:100%;min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+textarea{min-height:76px;resize:vertical}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px;line-height:1.25}
+.ch label:has(input:checked){border-color:var(--red);background:var(--soft);font-weight:600}
+.tl{display:grid;gap:6px;margin-bottom:6px}.lane{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;align-items:center}.ln{font-size:13px;color:var(--mut);font-weight:600}.track{position:relative;height:22px;background:var(--panel);border-radius:6px}.blk{position:absolute;top:3px;bottom:3px;border-radius:4px}.blk.ap,.sw.ap{background:var(--red)}.blk.pr,.sw.pr{background:var(--cin)}.blk.ec,.sw.ec{background:var(--pink)}.axis{background:none;height:34px}.axis span{position:absolute;top:0;font-size:12px;color:var(--mut);transform:translateX(-50%)}.now{position:absolute;top:-92px;bottom:14px;width:2px;background:var(--ink)}.now b{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-style:normal;background:var(--ink);color:var(--bg);padding:1px 6px;border-radius:6px}.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut)}.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}.h3{font-size:15px;margin:6px 0 0}
+.prox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}@media(max-width:600px){.lane{grid-template-columns:minmax(0,1fr);gap:2px}.ln:empty{display:none}.axis span:nth-child(even){display:none}}
+.pc{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--panel);border-top:5px solid var(--red)}.pc.pr{border-top-color:var(--cin)}.pc.ec{border-top-color:var(--pink)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;margin-bottom:10px}.kpi{background:var(--sul);border-radius:12px;padding:10px 12px;display:grid}.kpi span{font-size:13px;color:var(--mut)}.kpi b{font-size:24px;font-family:Syne,system-ui,sans-serif}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:16px}.card{text-align:left;display:grid;gap:6px;align-content:start;padding:16px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;min-height:150px}.card:hover{border-color:var(--red);background:var(--soft)}.card b{font-size:19px;font-family:Syne,system-ui,sans-serif}.card span{font-size:14px;color:var(--mut)}.card .ck{color:var(--red);font-weight:700;font-size:13px}.card .go{margin-top:auto;color:var(--red);font-weight:700}
+.ana{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-bottom:16px}.tri{border-radius:16px;border:1.5px solid var(--line);overflow:hidden;background:var(--bg)}.tri header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 16px;background:var(--red);color:var(--redink)}.tri:nth-child(2) header{background:var(--cin);color:#2a1b14}.tri:nth-child(3) header{background:var(--pink);color:#2a1b14}.tri header b{font-size:19px;font-family:Syne,system-ui,sans-serif}.tri .h3{padding:0 16px;margin-top:12px}.tri ul{margin:6px 0 12px;padding:0 16px 0 34px;display:grid;gap:8px}.must li span{display:block;font-size:14px;color:var(--mut)}.opt li{font-size:14px}.tag{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px dashed var(--mut);font-size:14px}
+.ch input{accent-color:var(--red);width:18px;height:18px;flex:none}
+.q{display:grid;gap:8px;padding:10px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0}
+.q>p{color:var(--ink);font-size:15px}
+.res{border-radius:14px;padding:14px 16px;background:var(--panel);border:1.5px solid var(--line);font-size:15px}
+.res b.n{font-size:28px;line-height:1;display:block;margin-bottom:4px}
+.res.ok{border-color:var(--ok);background:var(--okt)}.res.ok b.n{color:var(--ok)}
+.res.warn{border-color:var(--warn);background:var(--warnt)}.res.warn b.n{color:var(--warn)}
+.res.bad{border-color:var(--bad);background:var(--badt)}.res.bad b.n{color:var(--bad)}
+.res ul{margin:6px 0 0;padding-left:20px}
+.doc{display:none;background:var(--soft);border-radius:14px;padding:12px 16px;font-size:15px}
+.doc::before{content:"Para el aula";display:block;font-weight:800;color:var(--red);margin-bottom:2px}
+body.docente .doc{display:block}
+.alert{background:var(--bad);color:#fff;border-radius:14px;padding:14px 16px;font-weight:600}
+.sub{font-size:14px;color:var(--mut)}
+.foot{display:flex;justify-content:space-between;gap:10px;margin:22px 0 40px;flex-wrap:wrap}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--red);background:transparent;color:var(--red);font-weight:700;cursor:pointer}
+.btn.p{background:var(--red);color:var(--redink)}
+.btn:disabled{opacity:.35;cursor:default}
+.rep{width:100%;min-height:60vh;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:16px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.cp{font-weight:600;color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.refs li{margin-bottom:6px}
+.refs a{color:var(--red)}
+.ch1{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:600}.ch1 input{accent-color:var(--red);width:20px;height:20px;flex:none}
+</style>
+  <div id="step"></div>
+  <div class="foot"><button class="btn" id="prev" type="button">Anterior</button><button class="btn p" id="next" type="button">Siguiente</button></div>
+ </main>
+</div>
+
+<footer style="max-width:1240px;margin:0 auto;padding:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)">SanidadEdTech (Vera López) · Guía práctica interactiva de carácter formativo. Ilustración original de libre uso. Tipografías Syne y Manrope, con licencia libre SIL Open Font License 1.1.</footer>
+<script>
+{
+const S={};
+const $=s=>document.querySelector(s);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const v=k=>S[k]??'';
+const A=k=>Array.isArray(S[k])?S[k]:[];
+const has=(k,x)=>A(k).includes(x);
+const num=k=>{const n=parseFloat(String(v(k)).replace(',','.'));return isNaN(n)?null:n};
+const dec=(n,d=1)=>n.toFixed(d).replace('.',',');
+const lst=a=>{if(a.length<2)return a[0]||'';const sep=a.some(x=>x.includes(','))?'; ':', ';return a.slice(0,-1).join(sep)+' y '+a.at(-1)};
+const lo=x=>/^[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ0-9]/.test(x)?x:x.charAt(0).toLowerCase()+x.slice(1);
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pd=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fd=d=>d?String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear():'';
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+
+/* ---------- campos ---------- */
+const inp=(k,l,t='text',x='')=>`<label class="f"><span>${l}</span><input data-k="${k}" id="i_${k}" type="${t}" value="${esc(v(k))}" ${x}></label>`;
+const ta=(k,l,ph='')=>`<label class="f"><span>${l}</span><textarea data-k="${k}" id="i_${k}" placeholder="${esc(ph)}">${esc(v(k))}</textarea></label>`;
+const opt=o=>Array.isArray(o)?o:[o,o];
+const rad=(k,l,os)=>`<div class="f"><span>${l}</span><div class="ch" role="radiogroup" aria-label="${esc(l)}">${os.map(o=>{const[val,lab]=opt(o);return `<label><input type="radio" name="${k}" data-k="${k}" value="${esc(val)}" ${String(v(k))===String(val)?'checked':''}>${lab}</label>`}).join('')}</div></div>`;
+const grp=(k,l,os)=>`<div class="f">${l?`<span>${l}</span>`:''}<div class="ch">${os.map(o=>{const[val,lab]=opt(o);return `<label><input type="checkbox" data-g="${k}" value="${esc(val)}" ${has(k,val)?'checked':''}>${lab}</label>`}).join('')}</div></div>`;
+const yn=(k,l)=>rad(k,l,['Sí','No']);
+const doc=h=>`<aside class="doc">${h}</aside>`;
+const out=n=>`<div data-o="${n}" aria-live="polite"></div>`;
+const fs=(l,h)=>`<fieldset><legend>${l}</legend>${h}</fieldset>`;
+const scale=(p,items)=>items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p><div class="ch">${it.o.map(([lab,sc])=>`<label><input type="radio" name="${p}${i}" data-k="${p}${i}" value="${sc}" ${v(p+i)!==''&&String(v(p+i))===String(sc)?'checked':''}>${lab}</label>`).join('')}</div></div>`).join('');
+const sc=(p,n)=>{let s=0,c=0;for(let i=0;i<n;i++){const x=v(p+i);if(x!==''){s+=+x;c++}}return{s,c,full:c===n}};
+
+/* ---------- instrumentos ---------- */
+const EPDS=[
+ {q:'He sido capaz de reírme y ver el lado divertido de las cosas.',o:[['Igual que siempre',0],['Ahora, no tanto como siempre',1],['Ahora, mucho menos',2],['No, nada en absoluto',3]]},
+ {q:'He mirado las cosas con ilusión.',o:[['Igual que siempre',0],['Algo menos de lo habitual en mí',1],['Bastante menos de lo habitual en mí',2],['Mucho menos que antes',3]]},
+ {q:'Me he culpado innecesariamente cuando las cosas han salido mal.',o:[['Sí, la mayor parte del tiempo',3],['Sí, a veces',2],['No muy a menudo',1],['No, en ningún momento',0]]},
+ {q:'Me he sentido nerviosa o preocupada sin tener motivo.',o:[['No, en ningún momento',0],['Casi nunca',1],['Sí, algunas veces',2],['Sí, con mucha frecuencia',3]]},
+ {q:'He sentido miedo o he estado asustada sin motivo.',o:[['Sí, bastante',3],['Sí, a veces',2],['No, no mucho',1],['No, en absoluto',0]]},
+ {q:'Las cosas me han agobiado.',o:[['Sí, la mayoría de las veces no he sido capaz de afrontarlas',3],['Sí, a veces no soy capaz de afrontarlas tan bien como siempre',2],['No, la mayor parte de las veces las he afrontado bastante bien',1],['No, he afrontado las cosas tan bien como siempre',0]]},
+ {q:'Me he sentido tan infeliz que he tenido dificultades para dormir.',o:[['Sí, la mayor parte del tiempo',3],['Sí, a veces',2],['No muy a menudo',1],['No, en ningún momento',0]]},
+ {q:'Me he sentido triste o desgraciada.',o:[['Sí, la mayor parte del tiempo',3],['Sí, bastante a menudo',2],['No con mucha frecuencia',1],['No, en ningún momento',0]]},
+ {q:'Me he sentido tan infeliz que he estado llorando.',o:[['Sí, la mayor parte del tiempo',3],['Sí, bastante a menudo',2],['Sólo en alguna ocasión',1],['No, en ningún momento',0]]},
+ {q:'He tenido pensamientos de hacerme daño.',o:[['Sí, bastante a menudo',3],['A veces',2],['Casi nunca',1],['En ningún momento',0]]}];
+const F4=[['Nunca',0],['Varios días',1],['Más de la mitad de los días',2],['Casi todos los días',3]];
+const GAD=[{q:'Sentirse nerviosa, ansiosa o con los nervios de punta.',o:F4},{q:'No poder dejar de preocuparse o no poder controlar la preocupación.',o:F4}];
+const FAG=[
+ {q:'¿Cuánto tiempo pasa desde que se levanta hasta que fuma el primer cigarrillo?',o:[['5 min o menos',3],['6-30 min',2],['31-60 min',1],['Más de 60 min',0]]},
+ {q:'¿Le cuesta no fumar en lugares donde está prohibido?',o:[['Sí',1],['No',0]]},
+ {q:'¿Qué cigarrillo le costaría más dejar?',o:[['El primero de la mañana',1],['Cualquier otro',0]]},
+ {q:'¿Cuántos cigarrillos fuma al día?',o:[['10 o menos',0],['11-20',1],['21-30',2],['31 o más',3]]},
+ {q:'¿Fuma más durante las primeras horas después de levantarse?',o:[['Sí',1],['No',0]]},
+ {q:'¿Fuma aunque esté tan enferma que tenga que guardar cama?',o:[['Sí',1],['No',0]]}];
+const RICH=[
+ {q:'¿Le gustaría dejar de fumar si pudiera hacerlo fácilmente?',o:[['No',0],['Sí',1]]},
+ {q:'¿Cuánto interés tiene en dejarlo?',o:[['Nada',0],['Algo',1],['Bastante',2],['Mucho',3]]},
+ {q:'¿Intentará dejar de fumar completamente en las próximas dos semanas?',o:[['Definitivamente no',0],['Quizás',1],['Sí',2],['Definitivamente sí',3]]},
+ {q:'¿Cree que dentro de 6 meses será no fumadora?',o:[['Definitivamente no',0],['Quizás',1],['Sí',2],['Definitivamente sí',3]]}];
+const AUD=[
+ {q:'¿Con qué frecuencia toma alguna bebida que contenga alcohol?',o:[['Nunca',0],['Una vez al mes o menos',1],['2-4 veces al mes',2],['2-3 veces por semana',3],['4 o más veces por semana',4]]},
+ {q:'Cuando bebe, ¿cuántas consumiciones (UBE) toma en un día normal?',o:[['1-2',0],['3-4',1],['5-6',2],['7-9',3],['10 o más',4]]},
+ {q:'¿Con qué frecuencia toma 6 o más UBE en una sola ocasión?',o:[['Nunca',0],['Menos de una vez al mes',1],['Mensualmente',2],['Semanalmente',3],['A diario o casi',4]]}];
+const TACE=[
+ {q:'T (tolerancia): ¿cuántas consumiciones necesita para sentir los efectos del alcohol?',o:[['2 o menos',0],['Más de 2',2]]},
+ {q:'A: ¿le ha molestado que la gente critique su forma de beber?',o:[['No',0],['Sí',1]]},
+ {q:'C: ¿ha sentido que debería reducir lo que bebe?',o:[['No',0],['Sí',1]]},
+ {q:'E: ¿ha bebido alguna vez por la mañana para calmar los nervios o quitarse la resaca?',o:[['No',0],['Sí',1]]}];
+const SUST=['Cannabis','Cocaína','Estimulantes tipo anfetamina','Inhalantes','Sedantes o hipnóticos sin prescripción','Alucinógenos','Opioides','Otras'];
+const FREQ=['Nunca','1 o 2 veces','Mensualmente','Semanalmente','A diario o casi'];
+
+/* ---------- listas del Proceso ---------- */
+const CA_MED=['Enfermedad cardíaca o hipertensión arterial','Enfermedad renal','Enfermedad hepática','Diabetes mellitus u otra enfermedad endocrina','Patología psiquiátrica con medicación','Patología hematológica (talasemia, células falciformes, enfermedad tromboembólica, SAF)','Epilepsia con medicación','Patología oncológica','Asma grave en tratamiento','Infección por VIH o VHB','Fibrosis quística','Enfermedad autoinmune','Historia familiar de problema genético'];
+const CA_OBS=['Abortos recurrentes (3 o más) o aborto en 2º trimestre','Preeclampsia grave','Isoinmunización Rh u otros anticuerpos','Cirugía uterina (miomectomía, cesárea, conización)','Placenta retenida en dos ocasiones','Hemorragia anteparto o posparto en dos ocasiones','Psicosis puerperal','Parto pretérmino','Muerte fetal o neonatal','RN pequeño (p<5) o grande (p>95) para la edad gestacional','RN con anomalías congénitas importantes'];
+const TVP_M=['Varices sintomáticas o por encima de la rodilla, o con flebitis, edema o cambios en la piel','Preeclampsia','Inmovilización (paraplejia, dolor de cintura pélvica que limita la movilidad)','Historia familiar de 1er grado de TEV relacionado con estrógenos','Trombofilia de bajo riesgo','Técnicas de reproducción asistida','Transitorio: infección sistémica','Transitorio: deshidratación o hiperémesis','Transitorio: viaje de larga distancia'];
+const DMG_M=['RN macrosómico previo (4,5 kg o más)','DMG en embarazo previo','DM en familiar de 1er grado','Procede de un grupo de alta prevalencia de DM (lista del Proceso)'];
+const TIR=['Historia familiar de enfermedad tiroidea autoinmune','Antecedente personal de enfermedad tiroidea','DM tipo 1 u otro trastorno autoinmune','Irradiación de cabeza o cuello'];
+const VHC=['Consumo de drogas por vía parenteral o inhalada','Tatuajes, piercings o procedimientos con material punzante sin garantías','Exposición laboral al VHC','Infección por VIH o VHB','Pareja con VHC activa o que se inyecta drogas','Relación sexual de riesgo','Internamiento en centro penitenciario','Hemoderivados antes de 1990','Hipertransaminasemia de origen desconocido','Trasplante','Procede de país de prevalencia media o alta de VHC'];
+const OTRAS=['Chagas: origen o estancia en zona endémica de Latinoamérica, o madre procedente de ella','Zika: viaje reciente (ella o pareja) a zona con transmisión','CMV: contacto frecuente con niños pequeños','Gonorrea: factores de riesgo o zona de alta prevalencia','Síntomas de tricomoniasis'];
+const EDU=['Signos de alarma y cuándo acudir a urgencias','Ejercicio físico regular, leve-moderado','Dieta saludable y ganancia de peso','Cafeína (menos de 300 mg/día)','Evitar pescados con alto contenido en mercurio','Salud bucodental','Riesgos del tabaco y del humo ambiental','Abstención de alcohol (TEAF/SAF)','Medicamentos, herbolario y automedicación','Relaciones sexuales seguras','Lavado de manos y prevención de infecciones','Prevención de toxoplasmosis','Prevención de CMV','Seguridad alimentaria (listeria, anisakis, salmonela, triquina)','Vacunación en el embarazo (gripe, tosferina, COVID-19)','Cambios emocionales y salud mental','Lactancia materna','Higiene, piel y sueño','Educación maternal y crianza','Riesgos y derechos laborales','Uso del cinturón de seguridad','Viajes de larga distancia'];
+const SUPL=['Ácido fólico 400 µg/día (1er trimestre)','Ácido fólico 5 mg/día (alto riesgo de DTN)','Yoduro potásico 200 µg/día (ingesta de yodo insuficiente)','Se informa de que no se recomienda vitamina D ni polivitamínicos de rutina'];
+const DER=['Medicina de familia','Matrona','Odontología (al menos una visita en el 1er trimestre)','Obstetricia (cuidados adicionales)','Salud mental','Trabajo social','Programa de deshabituación tabáquica','Centro de tratamiento de adicciones','Interconsulta por violencia de género según protocolo'];
+const PLAN=[
+ {d:'[00208] Disposición para mejorar el proceso de maternidad',nic:['[5240] Asesoramiento','[5270] Apoyo emocional','[5616] Enseñanza: medicamentos prescritos','[5250] Apoyo en la toma de decisiones','[1710] Mantenimiento de la salud bucal','[5510] Educación para la salud','[1100] Manejo de la nutrición'],noc:['[1810] Conocimiento: gestación','[1402] Autocontrol de la ansiedad','[1808] Conocimiento: medicación','[1606] Participación en las decisiones sobre la asistencia sanitaria','[0308] Autocuidados: higiene bucal','[1855] Conocimiento: estilo de vida saludable','[1854] Conocimiento: dieta saludable','[1839] Conocimiento: funcionamiento sexual durante el embarazo y el puerperio','[1612] Control de peso']},
+ {d:'[00206] Riesgo de perfusión tisular ineficaz (así figura en el Anexo 4)',nic:['[6680] Monitorización de los signos vitales'],noc:['[1928] Control del riesgo: hipertensión']},
+ {d:'[00134] Náuseas',nic:['[1450] Manejo de las náuseas'],noc:['[1618] Control de náuseas y vómitos']},
+ {d:'[00015] Riesgo de estreñimiento',nic:['[0450] Manejo del estreñimiento/impactación fecal'],noc:['[0501] Eliminación intestinal']},
+ {d:'[00146] Ansiedad',nic:['[5820] Disminución de la ansiedad','[5270] Apoyo emocional'],noc:['[1402] Autocontrol de la ansiedad']},
+ {d:'[00126] Conocimientos deficientes',nic:['[5510] Educación para la salud','[5520] Facilitar el aprendizaje'],noc:['[1810] Conocimiento: gestación']}];
+
+/* ---------- cálculos ---------- */
+const C=()=>{
+ const o={};
+ o.edad=num('edad');
+ const fv=pd(v('fecha'))||pd(today()), fur=pd(v('fur'));
+ o.fv=fv;
+ if(fur&&fv>=fur){const d=Math.round((fv-fur)/864e5);o.sgw=Math.floor(d/7);o.sgd=d%7;o.sg=o.sgw+'+'+o.sgd;o.fpp=addD(fur,280);o.fur=fur}
+ const g=num('G'),p=num('P')||0,ce=num('Ce')||0,ab=num('Ab')||0,vi=num('V');
+ o.par=p+ce;o.ab=ab;
+ if(g!=null)o.fo=`G${g}P${p}A${ab}C${ce}V${vi??0}`;
+ const pe=num('peso'),ta=num('talla');
+ if(pe&&ta){o.imc=pe/((ta/100)**2);const i=o.imc;o.cat=i<18.5?'bajo peso':i<25?'normopeso':i<30?'sobrepeso':'obesidad';o.gan=i<18.5?'12,5-18':i<25?'11,5-16':i<30?'7-11,5':'5-9'}
+ o.fuma=v('tab')==='Fumadora';
+ o.tas=num('tas');o.tad=num('tad');
+ o.hta=(o.tas!=null&&o.tas>=140)||(o.tad!=null&&o.tad>=90);
+ o.mult=v('mult')==='Sí'||(!!v('rfetos')&&v('rfetos')!=='Único');
+ // TVP
+ o.tvp=[];
+ if(o.imc>=30)o.tvp.push('IMC de 30 o más');
+ if(o.edad>35)o.tvp.push('edad mayor de 35 años');
+ if(o.par>=3)o.tvp.push('paridad de 3 o más');
+ if(o.fuma)o.tvp.push('fumadora');
+ if(o.mult)o.tvp.push('embarazo múltiple');
+ A('tvp').forEach(x=>o.tvp.push(lo(x)));
+ // DMG
+ o.dmg=[];if(o.imc>=30)o.dmg.push('IMC de 30 o más');A('dmg').forEach(x=>o.dmg.push(lo(x)));
+ // tiroides
+ o.tir=[...A('tir')];if(ab>=3)o.tir.push('Abortos de repetición (3 o más)');
+ // cuidados adicionales
+ o.ca=[...A('caMed'),...A('caObs')];
+ if(o.edad!=null&&o.edad>=40)o.ca.push('Edad de 40 años o más');
+ if(o.edad!=null&&o.edad<=18)o.ca.push('Edad de 18 años o menos');
+ if(o.imc>=35)o.ca.push('IMC de 35 o más');
+ if(o.imc&&o.imc<18)o.ca.push('IMC menor de 18');
+ if(o.fuma)o.ca.push('Fumadora');
+ if(o.mult)o.ca.push('Embarazo múltiple');
+ if(p+ce>=4)o.ca.push('Gran multiparidad (4 o más)');
+ if(v('apoyo')==='Sin apoyo social')o.ca.push('Sin apoyo social');
+ if(v('idioma')==='No habla español')o.ca.push('No habla español (barrera idiomática)');
+ const dura=['Cocaína','Opioides'].filter(s=>v('as_'+s)&&v('as_'+s)!=='Nunca');
+ if(dura.length)o.ca.push('Consumo de '+lst(dura.map(lo)));
+ // escalas
+ o.epds=sc('ep',10);o.i10=v('ep9')!==''&&+v('ep9')>0;
+ o.gad=sc('ga',2);o.fag=sc('fa',6);o.ric=sc('ri',4);o.aud=sc('au',3);o.tace=sc('ta',4);
+ o.whooley=(v('w1')||v('w2'))?(v('w1')==='Sí'||v('w2')==='Sí'):null;
+ o.sust=SUST.filter(s=>v('as_'+s)&&v('as_'+s)!=='Nunca').map(s=>s+' ('+v('as_'+s).toLowerCase()+')');
+ o.sustVida=A('asVida');
+ // pruebas sugeridas
+ const pr=[['Glucemia','todas'],['Hemograma','todas'],['Grupo sanguíneo, Rh y Coombs indirecto','todas'],['Proteinuria','todas'],['Urocultivo','todas'],['Serología VIH','todas'],['Serología sífilis','todas'],['HBsAg (VHB)','todas']];
+ if(v('vRub')!=='Documentada')pr.push(['Serología rubéola','sin vacunación documentada']);
+ if(v('vVar')!=='Documentada'&&v('vVar')!=='Pasó la varicela o el herpes zóster')pr.push(['Serología varicela','sin vacunación ni enfermedad previa documentadas']);
+ if(A('vhc').length||A('caMed').includes('Infección por VIH o VHB'))pr.push(['Serología VHC','factores de riesgo']);
+ const ot=A('otras');
+ if(ot.some(x=>x.startsWith('Chagas')))pr.push(['Serología Chagas','grupo de riesgo']);
+ if(ot.some(x=>x.startsWith('Zika')))pr.push(['Serología Zika','grupo de riesgo']);
+ if(ot.some(x=>x.startsWith('CMV')))pr.push(['Serología CMV','contacto frecuente con niños pequeños']);
+ if(o.edad!=null&&o.edad<30)pr.push(['Cribado de Chlamydia','menor de 30 años']);
+ if(ot.some(x=>x.startsWith('Gonorrea')))pr.push(['Cribado de gonorrea','factores de riesgo']);
+ if(ot.some(x=>x.startsWith('Síntomas')))pr.push(['Cribado de Trichomonas','síntomas']);
+ if(o.dmg.length)pr.push(["Test de O'Sullivan en el 1er trimestre",'factores de riesgo de DMG']);
+ if(o.tir.length)pr.push(['Función tiroidea','factores de riesgo']);
+ if(v('cc1t')==='Acepta')pr.push(['PAPP-A y β-hCG libre (CC1T)','acepta el cribado combinado']);
+ o.pr=pr;o.prSel=pr.filter(x=>!A('prNo').includes(x[0]));
+ return o;
+};
+
+/* ---------- fórmula menstrual ---------- */
+const rng=t=>{const m=String(t||'').replace(/\s/g,'').match(/^(\d{1,2})(?:[-–](\d{1,2}))?$/);return m?[+m[1],+(m[2]||m[1])]:null};
+const FM=()=>{const d=rng(v('fmD')),c=rng(v('fmC'));if(!d&&!c)return null;const f=x=>x?(x[0]===x[1]?x[0]:x[0]+'-'+x[1]):'?';const o={txt:f(d)+'/'+f(c),d,c,men:num('menar'),reg:v('fmReg'),al:[]};
+ if(c&&(c[0]<24||c[1]>38))o.al.push('ciclo fuera del rango habitual de 24-38 días');if(d&&d[1]>8)o.al.push('sangrado de más de 8 días');
+ const fur=pd(v('fur'));if(fur&&c&&c[0]===c[1]&&c[0]!==28&&o.reg!=='Irregulares')o.fppM=addD(fur,280+c[0]-28);return o};
+const fmSent=()=>{const o=FM();if(!o)return '';let t=(o.men!=null?'Menarquia a los '+o.men+' años. ':'')+'FM '+o.txt+(o.reg?' (ciclos '+o.reg.toLowerCase()+')':'')+'. ';if(o.al.length)t+='Llama la atención: '+lst(o.al)+'. ';if(o.reg==='Irregulares')t+='Por ciclos irregulares, la edad gestacional se datará por ecografía. ';else if(o.fppM)t+='Con ciclo de '+o.c[0]+' días, FPP por Naegele modificada '+fd(o.fppM)+', a confirmar por ecografía. ';return t};
+/* ---------- salidas en vivo ---------- */
+const box=(cls,n,t,list)=>`<div class="res ${cls}"><b class="n">${n}</b>${t}${list&&list.length?'<ul>'+list.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}</div>`;
+const OUT={
+ fm(){const o=FM();if(!o)return box('','—','Escribe los días de sangrado y la duración del ciclo para calcular la fórmula menstrual (días de sangrado / duración del ciclo).');let t=(o.men!=null?'Menarquia a los '+o.men+' años. ':'')+(o.reg?'Ciclos '+o.reg.toLowerCase()+'. ':'');if(o.al.length)t+='<br>Llama la atención: '+esc(lst(o.al))+'.';if(o.reg==='Irregulares')t+='<br>Con ciclos irregulares la FUR es poco fiable: la edad gestacional se datará por ecografía (LCC).';else if(o.fppM)t+='<br>Ciclo de '+o.c[0]+' días: FPP por Naegele modificada (FUR + 280 + '+(o.c[0]-28)+' días) = <b>'+fd(o.fppM)+'</b>. Confírmala con la ecografía del 1er trimestre.';return box(o.al.length||o.reg==='Irregulares'?'warn':'ok','FM '+esc(o.txt),t)},
+ fecha(){const c=C();return c.sg?box('ok',c.sg+' SG','FPP (Naegele, FUR + 280 días): <b>'+fd(c.fpp)+'</b>'+(c.sgw<8||c.sgw>10?'<br><span class="sub">Fuera de la ventana de 8-10 SG que propone el Proceso para la Visita 1.</span>':'')):box('','—','Introduce la FUR para calcular la edad gestacional y la FPP.')},
+ fo(){const c=C();return c.fo?box('',c.fo,'Fórmula obstétrica (gestaciones, partos, abortos, cesáreas, vivos). Paridad: '+c.par+'.'):''},
+ imc(){const c=C();if(!c.imc)return box('','—','Introduce peso y talla.');const cl=c.imc>=35||c.imc<18?'bad':c.imc>=30||c.imc<18.5?'warn':c.imc>=25?'warn':'ok';return box(cl,dec(c.imc)+' kg/m²',cap(c.cat)+'. Ganancia de peso orientativa en la gestación: <b>'+c.gan+' kg</b> (IOM 2009).')},
+ ta(p=''){const a=num(p+'tas'),b=num(p+'tad');if(a==null||b==null)return '';return (a>=140||b>=90)?box('bad',a+'/'+b+' mmHg','Cifras de 140/90 o más: repetir la medida y comunicar al equipo para valorar HTA o preeclampsia.'):box('ok',a+'/'+b+' mmHg','Dentro de valores normales.')},
+ epds(p='ep'){const e=sc(p,10),i10=v(p+'9')!==''&&+v(p+'9')>0;let h='';if(i10)h+=`<div class="alert">Ítem 10 puntuado: valora de inmediato el riesgo de autolesión y deriva según el protocolo de tu centro, aunque la puntuación total sea baja. En España: 024 (línea de atención a la conducta suicida) y 112 en caso de riesgo inminente.</div>`;if(!e.c)return h+box('','—','Responde los 10 ítems.');const cl=e.s>=13?'bad':e.s>=10?'warn':'ok';const t=e.s>=13?'Alta probabilidad de depresión: valoración clínica exhaustiva.':e.s>=10?'Riesgo moderado: seguimiento estrecho y valorar evaluación por salud mental.':'Baja probabilidad: seguir observando y ofrecer apoyo.';return h+box(cl,e.s+'/30',(e.full?'':'Faltan '+(10-e.c)+' ítems. ')+t)},
+ whooley(){const c=C();if(c.whooley==null)return '';return c.whooley?box('warn','Positivo','Al menos una respuesta afirmativa: completa la EPDS u otra herramienta y valora la necesidad de evaluación clínica.'):box('ok','Negativo','Sin síntomas de alarma en el último mes.')},
+ gad(){const c=C(),e=c.gad;if(!e.c)return '';return e.s>=3?box('warn',e.s+'/6','Positivo: completa la GAD-7 y valora derivación.'):box('ok',e.s+'/6','Negativo.')},
+ fag(){const c=C(),e=c.fag;if(!e.c)return '';const t=e.s>=7?'Dependencia alta':e.s>=4?'Dependencia moderada':'Dependencia baja';return box(e.s>=7?'bad':e.s>=4?'warn':'ok',e.s+'/10',t+(e.full?'':' (incompleto)')+'.')},
+ ric(){const c=C(),e=c.ric;if(!e.c)return '';const t=e.s>=7?'Motivación alta para dejar de fumar':e.s>=5?'Motivación moderada':'Motivación baja';return box(e.s>=7?'ok':e.s>=5?'warn':'bad',e.s+'/10',t+(e.full?'':' (incompleto)')+'.')},
+ aud(){const c=C(),e=c.aud;if(!e.c)return '';return e.s>=3?box('warn',e.s+'/12','Consumo de riesgo (punto de corte 3 en gestantes). En el embarazo la opción más segura es no beber.'):box(e.s>0?'warn':'ok',e.s+'/12',e.s>0?'Por debajo del corte, pero en la gestación cualquier consumo es relevante: informar y aconsejar abstinencia.':'Sin consumo de alcohol.')},
+ tace(){const c=C(),e=c.tace;if(!e.c)return '';return e.s>=2?box('warn',e.s+'/5','T-ACE positivo: posible consumo de riesgo.'):box('ok',e.s+'/5','T-ACE negativo.')},
+ assist(){const c=C();if(!c.sust.length&&!c.sustVida.length)return '';return c.sust.length?box('warn','Consumo en los últimos 3 meses','Aplica el ASSIST completo (OMS) para la puntuación de riesgo por sustancia, intervención breve y valorar derivación.',c.sust):box('ok','Sin consumo reciente','Consumo alguna vez en la vida, no en los últimos 3 meses: '+esc(lst(c.sustVida.map(lo)))+'.')},
+ tvp(){const c=C(),n=c.tvp.length;const t=n>=4?'4 o más factores: considerar HBPM profiláctica desde el 1er trimestre.':n===3?'3 factores: considerar profilaxis desde la semana 28.':'Menos de 3 factores: bajo riesgo. Movilización y evitar la deshidratación.';return box(n>=4?'bad':n===3?'warn':'ok',n+' factor'+(n===1?'':'es'),t,c.tvp)},
+ dmg(){const c=C();return c.dmg.length?box('warn',c.dmg.length+' factor'+(c.dmg.length>1?'es':''),"Solicitar test de O'Sullivan en el 1er trimestre (no requiere ayunas).",c.dmg):box('ok','Sin factores','Cribado de DMG según el calendario habitual del Proceso.')},
+ tir(){const c=C();return c.tir.length?box('warn','Con riesgo','Solicitar función tiroidea.',c.tir):box('ok','Sin riesgo','No se recomienda el cribado tiroideo de rutina.')},
+ ca(){const c=C();return c.ca.length?box('bad',c.ca.length+' criterio'+(c.ca.length>1?'s':''),'Necesidad de cuidados adicionales: atención diferenciada además del seguimiento básico.',c.ca):box('ok','Ninguno','No se identifican criterios de necesidad de cuidados adicionales.')},
+};
+
+const BIB=`<b>Bibliografía (PubMed y Proceso)</b><ul class="refs">
+ <li>Consejería de Salud y Consumo. Embarazo, parto y puerperio: proceso asistencial. 4ª ed. Sevilla: Junta de Andalucía; 2024.</li>
+ <li>Rondung E et al. Identification of depression and anxiety during pregnancy: a systematic review and meta-analysis of test accuracy. Acta Obstet Gynecol Scand. 2024. PMID 38014572. <a href="https://doi.org/10.1111/aogs.14734">doi:10.1111/aogs.14734</a></li>
+ <li>Smith MS et al. Meta-analysis of diagnostic properties of the Whooley questions to identify depression in perinatal women. J Affect Disord. 2022. PMID 35931230. <a href="https://doi.org/10.1016/j.jad.2022.07.026">doi:10.1016/j.jad.2022.07.026</a></li>
+ <li>Howard LM et al. Accuracy of the Whooley questions and the EPDS in identifying depression and other mental disorders in early pregnancy. Br J Psychiatry. 2018. PMID 29433610. <a href="https://doi.org/10.1192/bjp.2017.9">doi:10.1192/bjp.2017.9</a></li>
+ <li>Kroenke K et al. The Patient Health Questionnaire somatic, anxiety and depressive symptom scales: a systematic review. Gen Hosp Psychiatry. 2010. PMID 20633738. <a href="https://doi.org/10.1016/j.genhosppsych.2010.03.006">doi:10.1016/j.genhosppsych.2010.03.006</a></li>
+ <li>Burns E et al. Brief screening questionnaires to identify problem drinking during pregnancy: a systematic review. Addiction. 2010. PMID 20403013. <a href="https://doi.org/10.1111/j.1360-0443.2009.02842.x">doi:10.1111/j.1360-0443.2009.02842.x</a></li>
+ <li>O'Doherty L et al. Screening women for intimate partner violence in healthcare settings. Cochrane Database Syst Rev. 2015. PMID 26200817. <a href="https://doi.org/10.1002/14651858.CD007007.pub3">doi:10.1002/14651858.CD007007.pub3</a></li>
+ <li>Rolnik DL et al. Aspirin versus placebo in pregnancies at high risk for preterm preeclampsia. N Engl J Med. 2017;377(7):613-622. PMID 28657417. <a href="https://doi.org/10.1056/NEJMoa1704559">doi:10.1056/NEJMoa1704559</a></li>
+ <li>Breymann C et al. Diagnosis and treatment of iron-deficiency anaemia in pregnancy and postpartum. Arch Gynecol Obstet. 2017;296(6):1229-1234. PMID 28940095. <a href="https://doi.org/10.1007/s00404-017-4526-2">doi:10.1007/s00404-017-4526-2</a></li>
+ <li>Daru J et al. Serum ferritin thresholds for the diagnosis of iron deficiency in pregnancy: a systematic review. Transfus Med. 2017;27(3):167-174. PMID 28425182. <a href="https://doi.org/10.1111/tme.12408">doi:10.1111/tme.12408</a></li>
+ <li>Heazell AE et al. Biochemical tests of placental function versus ultrasound assessment of fetal size for stillbirth and small-for-gestational-age infants. Cochrane Database Syst Rev. 2019. PMID 31087568. <a href="https://doi.org/10.1002/14651858.CD012245.pub2">doi:10.1002/14651858.CD012245.pub2</a></li>
+ <li>García-Esteve L et al. Validation of the Edinburgh Postnatal Depression Scale in Spanish mothers. J Affect Disord. 2003;75(1):71-6.</li></ul>`;
+/* ---------- pasos ---------- */
+const STEPS=[
+ {t:'Recepción',h:()=>`<h2>Recepción y datos de la visita</h2><p class="lead">Identificación inequívoca, edad gestacional y vivencia del embarazo.</p>
+ ${fs('Visita',`<div class="g">${inp('fecha','Fecha de la visita','date')}${rad('prof','Profesional',['Enfermera','Matrona','Enfermera residente','Estudiante en prácticas'])}</div>
+ ${grp('ident','',['Identificación inequívoca con tres códigos (nombre y apellidos, fecha de nacimiento y NUHSA)'])}
+ <div class="g">${inp('edad','Edad (años)','number','min="10" max="60" inputmode="numeric"')}${inp('acomp','Acude acompañada de','text','placeholder="Pareja, madre... (vacío si sola)"')}</div>
+ ${rad('idioma','Idioma',['Habla español','No habla español'])}`)}
+ ${fs('Datos gineco-obstétricos',`<div class="g">${inp('fur','FUR','date')}</div>${out('fecha')}<div class="g">${inp('menar','Edad de la menarquia (años)','number','min="8" max="18" inputmode="numeric"')}${inp('fmD','Días de sangrado','text','placeholder="p. ej. 5 o 4-5" inputmode="numeric"')}${inp('fmC','Duración del ciclo (días)','text','placeholder="p. ej. 28 o 28-30" inputmode="numeric"')}</div>${rad('fmReg','Ciclos',['Regulares','Irregulares'])}${out('fm')}
+ <div class="g">${inp('G','Gestaciones','number','min="1" inputmode="numeric"')}${inp('P','Partos vaginales','number','min="0" inputmode="numeric"')}${inp('Ab','Abortos','number','min="0" inputmode="numeric"')}${inp('Ce','Cesáreas','number','min="0" inputmode="numeric"')}${inp('V','Hijos vivos','number','min="0" inputmode="numeric"')}</div>${out('fo')}
+ ${yn('mult','¿Embarazo múltiple conocido?')}`)}
+ ${fs('Aceptación del embarazo',`${rad('plan','Embarazo',['planificado','no planificado'])}${rad('acept','Vivencia',['deseado y aceptado','con ambivalencia','no deseado'])}${grp('ive','',['Se ofrece información sobre IVE y consentimiento informado'])}`)}
+ ${doc('El Proceso (actividad 3.1) exige identificar a la persona con tres códigos distintos. La actividad 2.2 recomienda explorar la aceptación de la gestación y, si procede, informar sobre la IVE. La FPP se calcula con la regla de Naegele (FUR + 280 días) y se confirma después por ecografía del 1er trimestre. Fórmula menstrual: días de sangrado / duración del ciclo (por ejemplo, 5/28), junto con la edad de la menarquia. Con ciclos regulares de más o menos de 28 días se suma o resta la diferencia a la FPP (Naegele modificada); con ciclos irregulares la FUR no es fiable. Los límites de normalidad (ciclo de 24 a 38 días y sangrado de hasta 8 días) son los del sistema PALM-COEIN de la FIGO.')}`},
+ {t:'Antecedentes',h:()=>`<h2>Antecedentes y medicación</h2><p class="lead">Historia médica, obstétrica y familiar de ambos progenitores (actividad 3.3).</p>
+ ${fs('Antecedentes personales',`${grp('caMed','Marca los que presente',CA_MED)}${ta('antOtros','Otros antecedentes médicos o quirúrgicos')}`)}
+ ${fs('Gestaciones previas',grp('caObs','Marca los que haya presentado',CA_OBS))}
+ ${fs('Salud mental previa',`${rad('smPrev','Problemas de salud mental previos o actuales',['No refiere','Sí'])}${ta('smPrevT','Detalle (depresión, ansiedad, trauma, tratamiento psiquiátrico)')}`)}
+ ${fs('Antecedentes familiares',ta('antFam','Ambos progenitores','Enfermedades hereditarias, cardiopatías, DM, trombosis...'))}
+ ${fs('Alergias y medicación',`${inp('alerg','Alergias','text','placeholder="Vacío = no refiere alergias conocidas"')}${ta('med','Medicación actual (incluida sin receta, suplementos y herbolario)')}${grp('conc','',['Conciliación de la medicación realizada'])}`)}
+ ${doc('El Proceso pide preguntar también por medicamentos sin receta, suplementos y productos de herbolario (actividad 2.8). Cada antecedente marcado aquí que figure en la definición del Proceso se suma automáticamente a los criterios de <b>necesidad de cuidados adicionales</b> del paso Riesgos.')}`},
+ {t:'Vida y entorno',h:()=>`<h2>Estilo de vida, entorno y vacunas</h2><p class="lead">Situación social, laboral y familiar, hábitos y estado vacunal.</p>
+ ${fs('Entorno',`<div class="g">${inp('prof2','Profesión')}${inp('riesgoLab','Riesgos laborales','text','placeholder="Bipedestación, tóxicos, turnos..."')}</div>
+ ${rad('apoyo','Red de apoyo',['Buen apoyo familiar y social','Apoyo limitado','Sin apoyo social'])}
+ ${grp('vuln','Situaciones de vulnerabilidad',['Social','Económica','Emocional','Barrera cultural'])}
+ ${ta('social','Situación familiar, otras personas implicadas en el cuidado del bebé, contacto de referencia')}`)}
+ ${fs('Hábitos',`${rad('alim','Alimentación',['Equilibrada','Mejorable'])}${rad('ejer','Ejercicio',['Regular','Ocasional','Sedentaria'])}${yn('cafe','¿Más de 300 mg de cafeína al día (más de unos 5 cafés)?')}${ta('prefs','Necesidades y preferencias de la mujer')}`)}
+ ${fs('Estado vacunal e inmunización',`<div class="g">${rad('vRub','Rubéola',['Documentada','No documentada'])}${rad('vVar','Varicela',['Documentada','Pasó la varicela o el herpes zóster','No documentada'])}</div><div class="g">${rad('vVHB','Hepatitis B',['Documentada','No documentada'])}${rad('vTd','Tétanos-difteria',['Correcta','Incompleta'])}</div>`)}
+ ${doc('La vulnerabilidad social, económica o emocional (actividad 3.3.2) y la falta de apoyo social cambian el plan: "sin apoyo social" y "no habla español" están en la lista de necesidad de cuidados adicionales. El estado vacunal decide si hace falta serología de rubéola y varicela.')}`},
+ {t:'Tabaco y alcohol',h:()=>`<h2>Tabaco, alcohol y otras sustancias</h2><p class="lead">Valora el consumo y la exposición pasiva en la primera visita (Anexo 1, apartado 4).</p>
+ ${fs('Tabaco',`${rad('tab','Consumo de tabaco',['No fumadora','Exfumadora','Fumadora'])}${yn('pasivo','¿Exposición pasiva al humo?')}${v('tab')==='Fumadora'?`<div class="g">${inp('cig','Cigarrillos al día','number','min="0" inputmode="numeric"')}</div><h3>Test de Fagerström</h3>${scale('fa',FAG)}${out('fag')}<h3>Test de Richmond</h3>${scale('ri',RICH)}${out('ric')}`:'<p class="sub">Si marcas "Fumadora" aparecen los tests de Fagerström y Richmond.</p>'}`)}
+ ${fs('Alcohol: AUDIT-C (último año)',`${scale('au',AUD)}${out('aud')}${yn('alcAct','¿Ha bebido alcohol desde que sabe que está embarazada?')}`)}
+ ${fs('Alcohol: T-ACE',`${scale('ta',TACE)}${out('tace')}`)}
+ ${fs('Otras sustancias: ASSIST resumido',`${grp('asVida','Pregunta 1. ¿Ha consumido alguna vez...?',SUST)}${A('asVida').map(s=>rad('as_'+s,'Pregunta 2. '+s+': frecuencia en los últimos 3 meses',FREQ)).join('')}${out('assist')}`)}
+ ${doc('En gestantes, el AUDIT-C con un corte de 3 o más tuvo una sensibilidad del 95 % frente a la detección de consumo de riesgo, y el T-ACE entre el 69 y el 88 % (Burns, 2010). El Proceso cita el ASSIST (3.3.1): aquí solo están sus preguntas 1 y 2; si hay consumo en los últimos 3 meses aplica el cuestionario completo de la OMS para obtener la puntuación de riesgo. Fagerström mide dependencia (0-3 baja, 4-6 moderada, 7-10 alta) y Richmond motivación (7 o más, alta).')}`},
+ {t:'Exploración',h:()=>`<h2>Exploración</h2><p class="lead">Higiene de manos, presión arterial, peso, talla e IMC (actividades 3.4 y 3.5).</p>
+ ${fs('Exploración',`${grp('hig','',['Higiene de manos previa a la exploración','Consentimiento verbal para pesar y tallar'])}
+ <div class="g">${inp('tas','TA sistólica (mmHg)','number','inputmode="numeric"')}${inp('tad','TA diastólica (mmHg)','number','inputmode="numeric"')}${inp('fc','FC (lpm)','number','inputmode="numeric"')}</div>${out('ta')}
+ <div class="g">${inp('peso','Peso (kg)','number','step="0.1" inputmode="decimal"')}${inp('talla','Talla (cm)','number','inputmode="numeric"')}</div>${out('imc')}`)}
+ ${fs('Síntomas actuales',`${grp('sint','',['Náuseas o vómitos','Estreñimiento','Pirosis','Cansancio','Sangrado vaginal','Dolor abdominal'])}${ta('sintT','Observaciones')}`)}
+ ${doc('Un IMC de 35 o más, o menor de 18, en la primera visita es criterio de cuidados adicionales; un IMC de 30 o más suma como factor de riesgo de TVP y de DMG. El sangrado vaginal o el dolor abdominal en el 1er trimestre no se resuelven en consulta de enfermería: requieren valoración médica el mismo día.')}`},
+ {t:'Salud mental',h:()=>`<h2>Bienestar emocional</h2><p class="lead">Cribado de depresión y ansiedad tan pronto como sea posible (actividad 3.8).</p>
+ ${fs('Preguntas de Whooley (último mes)',`${yn('w1','¿Se ha sentido a menudo decaída, deprimida o sin esperanza?')}${yn('w2','¿Ha sentido a menudo poco interés o placer en hacer las cosas?')}${out('whooley')}${v('w1')==='Sí'||v('w2')==='Sí'?yn('wh','¿Siente que necesita o quiere ayuda con esto?'):''}`)}
+ ${fs('GAD-2 (últimas 2 semanas)',`${scale('ga',GAD)}${out('gad')}`)}
+ ${fs('EPDS (Edimburgo), últimos 7 días',`<p class="sub">Lee a la gestante: "Nos gustaría saber cómo se ha sentido durante la semana pasada. Elija la respuesta que mejor lo describa."</p>${scale('ep',EPDS)}${out('epds')}${ta('smAcc','Actuación realizada (si algún cribado es positivo)')}`)}
+ ${doc('La EPDS es la escala del Proceso (Anexo 3). En gestantes, un corte de 13 o más tiene sensibilidad moderada y especificidad alta, y uno de 10 o más, ambas moderadas. Un metaanálisis de 2024 encontró que el corte de 10 era el que mejor equilibraba sensibilidad (0,84) y especificidad (0,87) para depresión mayor en el embarazo, y aconseja usar la escala como complemento de la conversación, no sola (Rondung, 2024). Las preguntas de Whooley son muy sensibles pero de especificidad moderada, así que conviene seguirlas de una segunda herramienta (Smith, 2022). El ítem 10 obliga a actuar sea cual sea la puntuación total.')}`},
+ {t:'Violencia y MGF',h:()=>`<h2>Violencia de género y mutilación genital</h2><p class="lead">Pregunta de modo amable y sensible, a solas con la mujer (actividades 3.9 a 3.11).</p>
+ ${fs('Cribado de violencia de género',`${rad('vgPriv','Entorno',['Entrevista a solas, en privado','No fue posible hablar a solas'])}${rad('vgRes','Resultado',['Negativo','Positivo','No realizado'])}${v('vgRes')==='Positivo'?'<div class="res bad">Sigue las actuaciones del protocolo de actuación sanitaria ante la violencia de género vigente y registra el resultado en el apartado específico de la HS.</div>':''}${v('vgRes')==='No realizado'||v('vgPriv')==='No fue posible hablar a solas'?'<p class="sub">Queda pendiente para la próxima visita en la que pueda hablar a solas.</p>':''}`)}
+ ${fs('Mutilación genital femenina',rad('mgf','Valoración del riesgo',['No procede (sin factores de riesgo)','Valorado, sin riesgo','Riesgo detectado: se activa el protocolo']))}
+ ${doc('Pide a quien acompañe que salga con una excusa neutra (por ejemplo, la exploración). Empieza con preguntas abiertas sobre cómo van las cosas en casa y si se siente segura, y pasa a preguntas directas sobre miedo, humillación o agresiones. El Proceso (3.11.2) pide cuidar la forma de registrar: el resultado va en su apartado de la HS y el maltrato no debe aparecer como antecedente si se emite un parte de interconsulta. Por eso el informe de esta herramienta solo recoge si el cribado se hizo y su resultado. La revisión Cochrane de O\'Doherty (2015) concluye que preguntar aumenta la detección, sobre todo en consultas prenatales.')}`},
+ {t:'Riesgos',h:()=>`<h2>Valoración de riesgos</h2><p class="lead">Los datos de pasos anteriores ya cuentan. Añade aquí lo que falte.</p>
+ ${fs('Trombosis venosa profunda (Tabla 3)',`${grp('tvp','Otros factores presentes',TVP_M)}${out('tvp')}`)}
+ ${fs('Diabetes gestacional',`${grp('dmg','Factores presentes',DMG_M)}${out('dmg')}`)}
+ ${fs('Disfunción tiroidea',`${grp('tir','Factores presentes',TIR)}${out('tir')}`)}
+ ${fs('Infecciones con cribado selectivo',`${grp('vhc','Factores de riesgo de VHC',VHC)}${grp('otras','Otros grupos de riesgo',OTRAS)}`)}
+ ${fs('Necesidad de cuidados adicionales',out('ca'))}
+ ${doc('Los factores automáticos salen de lo que ya registraste: edad mayor de 35 años, paridad de 3 o más, fumadora, IMC de 30 o más y embarazo múltiple (TVP); IMC de 30 o más (DMG); 3 o más abortos (tiroides). Los grupos de alta prevalencia de DM que cita el Proceso son el sudeste asiático (India, Pakistán, Bangladés), población caribeña negra, Oriente Medio y población de origen latinoamericano.')}`},
+ {t:'Pruebas',h:()=>{const c=C();return `<h2>Pruebas de laboratorio</h2><p class="lead">A realizar preferiblemente entre las 9 y 11 SG (actividad 3.14). La lista se ajusta a los riesgos registrados; desmarca lo que no solicites.</p>
+ ${fs('Cribado combinado del 1er trimestre',`${grp('cc1tInfo','',['Se informa del objetivo e implicaciones del CC1T y se facilita el consentimiento informado'])}${rad('cc1t','Decisión',['Acepta','Rechaza','Lo piensa'])}`)}
+ ${fs('Solicitud',`<table class="stack"><thead><tr><th>Solicitar</th><th>Motivo</th></tr></thead><tbody>${c.pr.map(([n,m])=>`<tr><td><label class="ch1"><input type="checkbox" data-neg="prNo" value="${esc(n)}" ${A('prNo').includes(n)?'':'checked'}> ${esc(n)}</label></td><td>${esc(m)}</td></tr>`).join('')}</tbody></table>`)}
+ ${doc('No se ofrecen de rutina: toxoplasmosis (se dan medidas higiénicas), CMV (salvo contacto frecuente con niños pequeños), clamidia en mayores de 30 años, gonorrea ni tricomonas sin indicación, ni función tiroidea sin factores de riesgo. Anemia: hemoglobina por debajo de 11 g/dL. Bacteriuria: urocultivo con 100.000 UFC/mL o más.')}`}},
+ {t:'Educación',h:()=>`<h2>Educación sanitaria y derivaciones</h2><p class="lead">Recomendaciones del Anexo 1, suplementos y profesionales implicados.</p>
+ ${fs('Temas tratados',grp('edu','',EDU)+sigBox())}
+ ${fs('Suplementación',grp('supl','',SUPL))}
+ ${fs('Material entregado',ta('mat','Folletos o enlaces','Alimentación segura en el embarazo, Nacer sin humo...'))}
+ ${fs('Derivaciones e interconsultas',grp('der','',DER))}
+ ${doc('Ácido fólico de 4 mg/día en alto riesgo de defectos del tubo neural (hijo previo con DTN, diabetes o antiepilépticos); en España se usa la presentación de 5 mg. Yoduro potásico 200 µg/día solo si la dieta no alcanza 3 raciones de lácteos más 2 g de sal yodada. El Proceso pide al menos una visita a odontología en el 1er trimestre.')}`},
+ {t:'Plan de cuidados',h:()=>{const c=C();const sug=[];if(has('sint','Náuseas o vómitos'))sug.push('[00134] Náuseas');if(has('sint','Estreñimiento'))sug.push('[00015] Riesgo de estreñimiento');if(c.gad.s>=3||c.epds.s>=10)sug.push('[00146] Ansiedad');return `<h2>Plan de cuidados</h2><p class="lead">Diagnósticos, intervenciones y resultados del Anexo 4 (visita de 8-10 SG). Marca los que apliquen.</p>
+ ${sug.length?`<div class="res warn">Según lo registrado, valora: ${esc(lst(sug))}.</div>`:''}
+ ${PLAN.map((p,i)=>fs(p.d,`${grp('dx'+i,'',['Incluir este diagnóstico'])}${has('dx'+i,'Incluir este diagnóstico')?grp('nic'+i,'NIC',p.nic)+grp('noc'+i,'NOC',p.noc):''}`)).join('')}
+ ${ta('planObs','Actividades o resultados adicionales')}
+ ${doc('Dos avisos para revisar en clase con la edición NANDA-I vigente: en el Anexo 4 la etiqueta "Riesgo de perfusión tisular ineficaz" aparece con el código 00206, que en NANDA-I corresponde a "Riesgo de sangrado"; y en la fila de estreñimiento el NIC y el NOC están intercambiados (aquí ya corregido: NIC 0450, NOC 0501). También se han ajustado dos códigos NIC del anexo a la taxonomía: Enseñanza: medicamentos prescritos es 5616 (no 5626) y Mantenimiento de la salud bucal es 1710 (no 1701). Ansiedad [00146] y Conocimientos deficientes [00126] no están en el Anexo 4; se añaden como opción.')}`}},
+ {t:'Informe',h:()=>`<h2>Informe para la historia de salud</h2><p class="lead">Revisa y edita el texto antes de copiarlo. No se guarda en ningún sitio.</p>
+ ${fs('Cierre y firma',`<div class="g">${inp('citaRes','Cita para valorar resultados','date')}${inp('citaSig','Próxima visita (16-18 SG)','date')}</div><p class="sub" data-o="fechas"></p>${grp('dse',"",['Apertura y cumplimentación del Documento de Salud de la Embarazada (DSE)','Información a la gestante y acompañante del resultado de la visita'])}<div class="g">${inp('firma','Nombre y apellidos del/la profesional')}${inp('colegiado','Nº de colegiado/a')}</div>${grp('nota','',['Añadir al pie la nota de guía formativa'])}`)}
+ <div class="row"><button class="btn p" id="copy" type="button">Copiar informe</button><button class="btn" id="regen" type="button">Regenerar desde los pasos</button><span class="cp" id="cpm" role="status"></span></div>
+ <textarea class="rep" id="rep" aria-label="Informe"></textarea>
+ ${doc(BIB)}`},
+];
+
+/* ---------- informe ---------- */
+const rep=()=>{
+ const c=C(),P=[];
+ const add=s=>{if(s&&s.trim())P.push(s.trim())};
+ let h='VALORACIÓN DE ENFERMERÍA. PRIMERA VISITA PRENATAL (VISITA 1, 8-10 SG)\nProceso Asistencial Embarazo, Parto y Puerperio (SSPA)\nFecha: '+fd(c.fv)+(v('prof')?'. Profesional: '+v('prof').toLowerCase():'')+'.';
+ add(h);
+ let s='';
+ s+=(c.edad!=null?'Mujer de '+c.edad+' años':'Mujer')+(c.fo?', '+c.fo:'')+', que acude '+(v('acomp')?'acompañada de '+v('acomp'):'sola')+' a la primera visita prenatal. ';
+ if(c.sg)s+='Gestación de '+c.sg+' SG según FUR ('+fd(c.fur)+'); FPP '+fd(c.fpp)+'. ';
+ s+=fmSent();
+ if(v('mult')==='Sí')s+='Embarazo múltiple. ';
+ if(A('ident').length)s+='Identificación inequívoca con tres códigos (nombre y apellidos, fecha de nacimiento y NUHSA). ';
+ if(v('idioma')==='No habla español')s+='No habla español: se precisa mediación lingüística. ';
+ if(v('plan')||v('acept'))s+='Embarazo '+[v('plan'),v('acept')].filter(Boolean).join(', ')+'. ';
+ if(A('ive').length)s+='Se ofrece información sobre IVE y consentimiento informado. ';
+ add(s);
+ s='Antecedentes: ';
+ const am=A('caMed').map(lo);
+ s+=am.length?'personales de '+lst(am)+'. ':'sin antecedentes médicos de interés recogidos. ';
+ if(v('antOtros'))s+=cap(v('antOtros').replace(/\.$/,''))+'. ';
+ if(A('caObs').length)s+='En gestaciones previas: '+lst(A('caObs').map(lo))+'. ';
+ if(v('smPrev')==='Sí')s+='Antecedentes de salud mental'+(v('smPrevT')?': '+v('smPrevT').replace(/\.$/,''):'')+'. ';else if(v('smPrev'))s+='No refiere problemas de salud mental previos. ';
+ if(v('antFam'))s+='Familiares: '+v('antFam').replace(/\.$/,'')+'. ';
+ s+=(v('alerg')?'Alergias: '+v('alerg').replace(/\.$/,''):'No refiere alergias medicamentosas conocidas')+'. ';
+ if(v('med'))s+='Medicación actual: '+v('med').replace(/\.$/,'')+'. ';
+ if(A('conc').length)s+='Se realiza conciliación de la medicación. ';
+ add(s);
+ s='';
+ if(v('prof2'))s+='Profesión: '+v('prof2')+(v('riesgoLab')?' (riesgos: '+v('riesgoLab')+')':'')+'. ';
+ if(v('apoyo'))s+=cap(v('apoyo').toLowerCase())+'. ';
+ if(A('vuln').length)s+='Situación de vulnerabilidad '+lst(A('vuln').map(lo))+'. ';
+ if(v('social'))s+=cap(v('social').replace(/\.$/,''))+'. ';
+ const hb=[];if(v('alim'))hb.push('alimentación '+v('alim').toLowerCase());if(v('ejer'))hb.push('actividad física '+v('ejer').toLowerCase());if(v('cafe')==='Sí')hb.push('consumo de cafeína superior a 300 mg/día');
+ if(hb.length)s+=cap(lst(hb))+'. ';
+ if(v('prefs'))s+='Necesidades y preferencias: '+v('prefs').replace(/\.$/,'')+'. ';
+ const vc=[];if(v('vRub'))vc.push('rubéola '+v('vRub').toLowerCase());if(v('vVar'))vc.push('varicela '+v('vVar').toLowerCase());if(v('vVHB'))vc.push('hepatitis B '+v('vVHB').toLowerCase());if(v('vTd'))vc.push('tétanos-difteria '+v('vTd').toLowerCase());
+ if(vc.length)s+='Estado vacunal: '+lst(vc)+'. ';
+ add(s);
+ s='';
+ if(v('tab')){s+=v('tab')==='Fumadora'?'Fumadora'+(v('cig')?' de '+v('cig')+' cigarrillos/día':'')+'. ':v('tab')+'. ';
+  if(c.fag.c)s+='Test de Fagerström '+c.fag.s+'/10 (dependencia '+(c.fag.s>=7?'alta':c.fag.s>=4?'moderada':'baja')+'). ';
+  if(c.ric.c)s+='Test de Richmond '+c.ric.s+'/10 (motivación '+(c.ric.s>=7?'alta':c.ric.s>=5?'moderada':'baja')+'). ';}
+ if(v('pasivo'))s+=v('pasivo')==='Sí'?'Exposición pasiva al humo del tabaco. ':'Sin exposición pasiva al humo. ';
+ if(c.aud.c)s+='AUDIT-C '+c.aud.s+'/12'+(c.aud.s>=3?' (consumo de riesgo)':'')+'. ';
+ if(c.tace.c)s+='T-ACE '+c.tace.s+'/5 ('+(c.tace.s>=2?'positivo':'negativo')+'). ';
+ if(v('alcAct'))s+=v('alcAct')==='Sí'?'Refiere consumo de alcohol tras conocer la gestación. ':'Sin consumo de alcohol desde que conoce la gestación. ';
+ if(c.sust.length)s+='ASSIST (preguntas 1-2): consumo en los últimos 3 meses de '+lst(c.sust.map(lo))+'; pendiente de aplicar el ASSIST completo. ';
+ else if(c.sustVida.length)s+='ASSIST (preguntas 1-2): consumo alguna vez de '+lst(c.sustVida.map(lo))+', sin consumo en los últimos 3 meses. ';
+ else if(v('tab'))s+='No refiere consumo de otras sustancias. ';
+ add(s);
+ s='Exploración: ';
+ const ex=[];
+ if(c.tas!=null&&c.tad!=null)ex.push('TA '+c.tas+'/'+c.tad+' mmHg');
+ if(v('fc'))ex.push('FC '+v('fc')+' lpm');
+ if(num('peso'))ex.push('peso '+dec(num('peso'))+' kg');
+ if(num('talla'))ex.push('talla '+v('talla')+' cm');
+ if(c.imc)ex.push('IMC '+dec(c.imc)+' kg/m² ('+c.cat+')');
+ if(ex.length){s+=lst(ex)+'. ';if(c.hta)s+='Cifras tensionales de 140/90 o más: se repite la medida y se comunica para valoración. ';if(c.imc)s+='Se informa de la ganancia de peso recomendada para su IMC ('+c.gan+' kg). ';if(A('hig').length)s+='Previa higiene de manos'+(has('hig','Consentimiento verbal para pesar y tallar')?' y con consentimiento verbal para pesar y tallar':'')+'. ';add(s)}
+ if(A('sint').length||v('sintT'))add('Síntomas: '+(A('sint').length?lst(A('sint').map(lo)):'')+(v('sintT')?(A('sint').length?'. ':'')+v('sintT').replace(/\.$/,''):'')+'.');
+ s='';
+ if(c.whooley!=null)s+='Preguntas de Whooley '+(c.whooley?'positivas'+(v('wh')==='Sí'?', desea ayuda':v('wh')==='No'?', no desea ayuda por ahora':''):'negativas')+'. ';
+ if(c.gad.c)s+='GAD-2 '+c.gad.s+'/6 ('+(c.gad.s>=3?'positivo':'negativo')+'). ';
+ if(c.epds.c)s+='EPDS '+c.epds.s+'/30'+(c.epds.full?'':' (incompleta)')+' ('+(c.epds.s>=13?'alta probabilidad de depresión':c.epds.s>=10?'riesgo moderado':'baja probabilidad')+')'+(c.i10?'; ítem 10 puntuado ('+v('ep9')+')':'; ítem 10 sin puntuación')+'. ';
+ if(v('smAcc'))s+='Actuación: '+v('smAcc').replace(/\.$/,'')+'. ';
+ if(s)add('Bienestar emocional: '+s);
+ s='';
+ if(v('vgRes')==='Negativo')s+='Cribado de violencia de género realizado'+(v('vgPriv')==='Entrevista a solas, en privado'?' en privado':'')+': negativo. ';
+ else if(v('vgRes')==='Positivo')s+='Cribado de violencia de género realizado: positivo. Se siguen las actuaciones del protocolo vigente; registro en el apartado específico de la HS. ';
+ else if(v('vgRes')==='No realizado'||v('vgPriv')==='No fue posible hablar a solas')s+='Cribado de violencia de género pendiente (no fue posible hablar a solas); se realizará en la próxima visita. ';
+ if(v('mgf'))s+='Mutilación genital femenina: '+v('mgf').toLowerCase()+'. ';
+ add(s);
+ s='Valoración de riesgos: ';
+ const n=c.tvp.length;
+ s+='TVP, '+n+' factor'+(n===1?'':'es')+(n?' ('+lst(c.tvp)+')':'')+': '+(n>=4?'se comunica para valorar HBPM profiláctica desde el 1er trimestre':n===3?'se comunica para valorar profilaxis desde la semana 28':'bajo riesgo; se indica movilización y evitar la deshidratación')+'. ';
+ s+=c.dmg.length?'Factores de riesgo de DMG ('+lst(c.dmg)+"): se solicita test de O'Sullivan en el 1er trimestre. ":'Sin factores de riesgo de DMG. ';
+ if(c.tir.length)s+='Factores de riesgo de disfunción tiroidea ('+lst(c.tir.map(lo))+'). ';
+ s+=c.ca.length?'Presenta criterios de necesidad de cuidados adicionales: '+lst(c.ca.map(lo))+'.':'No se identifican criterios de necesidad de cuidados adicionales.';
+ add(s);
+ s='';
+ if(A('cc1tInfo').length||v('cc1t'))s+='Se informa sobre el cribado combinado del 1er trimestre'+(v('cc1t')?' ('+(v('cc1t')==='Lo piensa'?'pendiente de decisión':v('cc1t').toLowerCase())+')':'')+'. ';
+ if(c.prSel.length)s+='Se solicitan, preferiblemente entre las 9 y 11 SG: '+lst(c.prSel.map(x=>x[0]))+'.';
+ add(s);
+ s='';
+ if(A('edu').length)s+='Educación sanitaria (Anexo 1): '+lst(A('edu').map(lo))+'. ';
+ if(A('supl').length)s+='Suplementación: '+lst(A('supl').map(lo))+'. ';
+ if(v('mat'))s+='Material entregado: '+v('mat').replace(/\.$/,'')+'. ';
+ add(s);
+ const pl=[];PLAN.forEach((p,i)=>{if(has('dx'+i,'Incluir este diagnóstico')){const d=p.d.replace(' (así figura en el Anexo 4)','');pl.push('NANDA '+d+(A('nic'+i).length?'. NIC: '+A('nic'+i).join('; '):'')+(A('noc'+i).length?'. NOC: '+A('noc'+i).join('; '):'')+'.')}});
+ if(pl.length||v('planObs'))add('Plan de cuidados:\n- '+[...pl,...(v('planObs')?[v('planObs')]:[])].join('\n- '));
+ s='';
+ if(A('der').length)s+='Derivaciones: '+lst(A('der').map(lo))+'. ';
+ if(v('citaRes'))s+='Cita para valorar resultados: '+fd(pd(v('citaRes')))+'. ';
+ if(v('citaSig'))s+='Próxima visita: '+fd(pd(v('citaSig')))+'. ';
+ if(has('dse','Apertura y cumplimentación del Documento de Salud de la Embarazada (DSE)'))s+='Se abre y cumplimenta el DSE. ';
+ if(has('dse','Información a la gestante y acompañante del resultado de la visita'))s+='Se informa a la gestante'+(v('acomp')?' y acompañante':'')+' del resultado de la visita. ';
+ add(s);
+ if(v('firma')||v('colegiado'))add('Fdo.: '+v('firma')+(v('colegiado')?'. Nº colegiado/a: '+v('colegiado'):''));
+ if(has('nota','Añadir al pie la nota de guía formativa'))add('[Texto elaborado con una guía práctica interactiva de carácter formativo (SanidadEdTech, Vera López). Revisado por el/la profesional antes de su registro.]');
+ return P.join('\n\n');
+};
+
+/* ---------- visitas de seguimiento: utilidades ---------- */
+const fppB=()=>{const e=pd(v('fppEco'));if(e)return e;const f=pd(v('fur'));return f?addD(f,280):null};
+const atSG=n=>{const f=fppB();return f?addD(f,n*7-280):null};
+const sgAt=s=>{const f=fppB(),d=pd(s)||pd(today());if(!f)return null;const n=280-Math.round((f-d)/864e5);if(n<0)return null;return{w:Math.floor(n/7),d:n%7,t:Math.floor(n/7)+'+'+(n%7)}};
+OUT.fechas=()=>{if(!fppB())return '';return 'Fechas orientativas'+(v('fppEco')?' (FPP corregida por ecografía)':' según FUR')+': 11 SG el '+fd(atSG(11))+'; 16 SG el '+fd(atSG(16))+'; 18 SG el '+fd(atSG(18))+'; 24 SG el '+fd(atSG(24))+'; 26 SG el '+fd(atSG(26))+'; 28 SG el '+fd(atSG(28))+'; 30 SG el '+fd(atSG(30))+'; 35 SG el '+fd(atSG(35))+'.'};
+OUT.sgv=(p,win)=>{const s=sgAt(v(p+'fecha'));if(!s)return box('','—','Introduce la FUR en la Visita 1 (o la FPP corregida por ecografía) para calcular la edad gestacional.');const[a,b]=win.split('-').map(Number);return box(s.w<a||s.w>b?'warn':'ok',s.t+' SG',(s.w<a||s.w>b?'Fuera de la ventana de '+win+' SG del Proceso. ':'')+'FPP: '+fd(fppB())+'.')};
+const fmt=k=>String(v(k)).replace('.',',');
+
+/* ---------- analíticas ---------- */
+const LR={
+ hb1:x=>x<11?['bad','Anemia (Hb < 11 g/dL en el 1er trimestre). Si la ferropenia es dudosa, ferritina. Hierro oral, informando de que las dosis bajas son tan eficaces como las altas y dan menos efectos adversos.']:['ok','Sin anemia (Hb de 11 g/dL o más).'],
+ fer:x=>x<30?['warn','Ferritina < 30 ng/mL: depósitos de hierro bajos (umbral de guías europeas; el Proceso no fija uno).']:['ok','Depósitos de hierro adecuados.'],
+ gluc:x=>x>=126?['bad','Glucemia basal de 126 mg/dL o más: comunicar al médico para descartar diabetes pregestacional (criterio general de diabetes; el Proceso no fija un valor).']:['ok','Sin criterio de diabetes pregestacional. Interpreta con el rango de tu laboratorio.'],
+ os1:x=>x>=140?['bad',"O'Sullivan positivo (140 mg/dL o más): SOG diagnóstica de 100 g, en ayunas y sin restringir hidratos de carbono."]:['ok',"O'Sullivan negativo: nuevo cribado entre las 24 y 28 SG."],
+ papp:x=>x<0.4?['bad','PAPP-A < 0,4 MoM: factor mayor de riesgo de feto pequeño para la edad gestacional.']:['ok','PAPP-A de 0,4 MoM o más.'],
+ hto:x=>x<33?['warn','Hematocrito < 33 %: compatible con anemia; valorar junto con la Hb.']:['ok','Hematocrito de 33 % o más.'],
+ vcm:x=>x<80?['warn','VCM < 80 fL: microcitosis. Con ferritina baja, ferropenia; con ferritina normal, valorar estudio de hemoglobinopatías (talasemia).']:x>100?['warn','VCM > 100 fL: macrocitosis; comunicar (déficit de B12 o folato).']:['ok','VCM normal.'],
+ plq:x=>x<100?['bad','Plaquetas < 100.000/µL: comunicar al médico.']:x<150?['warn','Plaquetas 100.000-150.000/µL: trombopenia leve, frecuente y benigna en la gestación; vigilar.']:['ok','Plaquetas normales.'],
+ leu:x=>x>15?['warn','Leucocitos > 15.000/µL: por encima de lo fisiológico del embarazo; valorar infección.']:x<4?['warn','Leucocitos < 4.000/µL: comunicar.']:['ok','Leucocitos dentro de lo esperable en la gestación.'],
+ hto2:x=>x<32?['warn','Hematocrito < 32 %: compatible con anemia; valorar junto con la Hb.']:['ok','Hematocrito de 32 % o más.'],
+ vcm2:x=>x<80?['warn','VCM < 80 fL: microcitosis (ferropenia o hemoglobinopatía).']:['ok','VCM normal.'],
+ plq2:x=>x<100?['bad','Plaquetas < 100.000/µL: comunicar, puede condicionar la analgesia neuroaxial.']:x<150?['warn','Plaquetas 100.000-150.000/µL: trombopenia leve; vigilar y valorar con la TA.']:['ok','Plaquetas normales.'],
+ hb2:x=>x<10.5?['bad','Anemia en la 28 SG (Hb < 10,5 g/dL): suplementar con hierro; la pauta semanal es tan eficaz como la diaria y da menos efectos adversos.']:['ok','Sin anemia (Hb de 10,5 g/dL o más).'],
+ os2:x=>x>=140?['bad',"O'Sullivan positivo (140 mg/dL o más): SOG diagnóstica de 100 g en ayunas."]:['ok',"O'Sullivan negativo: cribado de DMG normal."],
+};
+OUT.lab=k=>{const x=num(k);if(x==null)return '';const[c,t]=LR[k](x);return `<div class="res ${c}">${t}</div>`};
+const lab=(k,l,u)=>`<div>${inp(k,l+(u?' ('+u+')':''),'number','step="any" inputmode="decimal"')}<div data-o="lab:${k}" aria-live="polite"></div></div>`;
+const SOGL=[['basal',105],['1ª hora',190],['2ª hora',165],['3ª hora',145]];
+const sogIn=p=>`<div class="g">${SOGL.map(([l],i)=>inp(p+i,'SOG '+l+' (mg/dL)','number','inputmode="numeric"')).join('')}</div><div data-o="sog:${p}" aria-live="polite"></div>`;
+const sogE=p=>{const vs=SOGL.map((_,i)=>num(p+i));if(vs.some(x=>x==null))return null;return{n:vs.filter((x,i)=>x>=SOGL[i][1]).length,vs}};
+const sogT=p=>{const e=sogE(p);if(!e)return null;if(e.n>=2)return['bad','Diagnóstico de diabetes gestacional: dos o más valores iguales o superiores al corte.'];if(e.n===1)return['warn','Un solo valor alterado: repetir la SOG en 4 semanas, o antes si hay complicaciones fetales relacionadas con DMG.'];return['ok',p==='sga'?'SOG normal: repetir directamente la SOG (sin O\'Sullivan) entre las 24 y 28 SG.':'SOG normal: se descarta DMG.']};
+OUT.sog=p=>{const t=sogT(p);return t?`<div class="res ${t[0]}">${t[1]}</div>`:'<p class="sub">Solo si el O\'Sullivan es positivo. Cortes: basal 105, 1ª hora 190, 2ª hora 165 y 3ª hora 145 mg/dL.</p>'};
+const SER=[['lvih','VIH',['Negativo','Positivo']],['lsif','Sífilis',['Negativo','Positivo']],['lvhb','HBsAg (VHB)',['Negativo','Positivo']],['lrub','Rubéola IgG',['Inmune','No inmune','No solicitada']],['lvar','Varicela IgG',['Inmune','No inmune','No solicitada']],['lvhc','VHC',['Negativo','Positivo','No solicitada']],['lcha','Chagas',['Negativo','Positivo','No solicitada']],['lcmv','CMV IgG',['Positiva (inmune)','Negativa','No solicitada']],['lclam','Chlamydia',['Negativo','Positivo','No solicitada']]];
+const rhE=(k='lco')=>{if(v(k)==='Positivo')return[['bad','Coombs indirecto positivo: posible isoinmunización. Derivar a obstetricia.']];if(v('lrh')==='Rh negativo')return[['warn',k==='lco'?'Rh negativo no sensibilizada: anti-D en la 28 SG y ante cualquier sangrado vaginal después de la 13 SG.':'Rh negativo no sensibilizada: gammaglobulina anti-D 300 µg (1500 UI) en la 28 SG.']];if(v('lrh'))return[['ok','Rh positivo: no precisa anti-D.']];return[]};
+const ucE=()=>{const r=[],u=v('luc'),pr=v('lpr');
+ if(u.startsWith('Positivo'))r.push(['bad','Bacteriuria'+(v('lucg')?' ('+v('lucg')+')':'')+': tratamiento según antibiograma y mapa de resistencias (prescripción médica) y urocultivo de control al terminar.']);
+ else if(u==='Contaminado')r.push(['warn','Urocultivo contaminado: repetir con recogida correcta.']);
+ else if(u==='No realizado')r.push(['warn','Pendiente: urocultivo al menos una vez entre las 12 y 16 SG.']);
+ else if(u==='Negativo')r.push(['ok','Urocultivo negativo.']);
+ if(pr==='+'||pr==='++ o más')r.push(['warn','Proteinuria '+pr+': comunicar y valorar junto con la TA.']);else if(pr==='Trazas')r.push(['warn','Trazas de proteínas: repetir en la próxima visita.']);
+ return r};
+const serE=()=>{const r=[];
+ if(v('lvih')==='Positivo')r.push(['bad','VIH positivo: derivación preferente según el protocolo de prevención de la transmisión vertical.']);
+ if(v('lsif')==='Positivo')r.push(['bad','Sífilis positiva: confirmar y derivar. Si se confirma infección reciente, penicilina benzatina 2.400.000 UI IM (1.200.000 UI en cada glúteo) lo antes posible y al menos 30 días antes de la FPP (prescripción médica).']);
+ if(v('lvhb')==='Positivo')r.push(['bad','HBsAg positivo: derivar; la intervención posnatal reduce la transmisión al RN.']);
+ if(v('lrub')==='No inmune')r.push(['warn','No inmune a rubéola: evitar contactos de riesgo y vacunar tras el parto (registrar en la HS).']);
+ if(v('lvar')==='No inmune')r.push(['warn','No inmune a varicela: evitar contactos de riesgo y vacunar tras el parto (registrar en la HS).']);
+ if(v('lvhc')==='Positivo')r.push(['bad','VHC positivo: comunicar y derivar según protocolo.']);
+ if(v('lcha')==='Positivo')r.push(['bad','Chagas positivo: comunicar y derivar; requiere estudio del RN.']);
+ if(v('lcmv')==='Negativa')r.push(['warn','CMV seronegativa: reforzar higiene frente a saliva y orina de niños pequeños.']);
+ if(v('lclam')==='Positivo')r.push(['bad','Chlamydia positiva: tratamiento (prescripción médica) y estudio de la pareja.']);
+ if(!r.length&&SER.some(([k])=>v(k)))r.push(['ok','Sin hallazgos en las serologías registradas.']);
+ return r};
+const lst2=a=>a.map(([c,t])=>`<div class="res ${c}">${t}</div>`).join('');
+OUT.rh=()=>lst2(rhE('lco'));OUT.rh2=()=>lst2(rhE('lco2'));OUT.uc=()=>lst2(ucE());OUT.ser=()=>lst2(serE());
+
+/* ---------- preeclampsia y PEG ---------- */
+const PE_H=['Hipertensión en embarazos previos','Hipertensión crónica','Enfermedad renal crónica','Enfermedad autoinmune (LES, síndrome antifosfolípido...)','Diabetes mellitus tipo 1 o 2'];
+const PE_M=['Intervalo entre embarazos de más de 10 años','Historia familiar de preeclampsia'];
+const PEG_M=['Diabetes materna con enfermedad vascular','Insuficiencia renal','Hipertensión crónica','Síndrome antifosfolípido','RN previo con bajo peso para la EG o muerte fetal intraútero','Historia materna o paterna de haber nacido con bajo peso para la EG','Consumo de cocaína durante el embarazo'];
+const PEG_O=['FIV con feto único','Antecedente de preeclampsia','Intervalo entre embarazos menor de 6 meses o de 60 meses o más'];
+const lastTA=()=>{for(const p of ['x','q','r','']){const a=num(p+'tas'),b=num(p+'tad');if(a!=null&&b!=null)return[a,b]}return null};
+const R2=()=>{const c=C(),o={},nul=num('G')!=null&&c.par===0,cg=num('cig');
+ o.peH=[...A('peH')];if(c.mult)o.peH.push('Embarazo múltiple');
+ o.peM=[...A('peM')];if(nul)o.peM.push('Nulípara');if(c.edad!=null&&c.edad>=40)o.peM.push('40 años o más');if(c.imc>=35)o.peM.push('IMC de 35 o más en la primera visita');if(has('tvp','Técnicas de reproducción asistida'))o.peM.push('Técnica de reproducción asistida');const t=lastTA();if(t&&(t[0]>130||t[1]>80))o.peM.push('TA sistólica > 130 o diastólica > 80 mmHg');
+ o.pe=o.peH.length?'alto':o.peM.length>1?'moderado':'bajo';
+ o.gM=[...A('gM')];if(c.edad!=null&&c.edad>40)o.gM.push('Edad mayor de 40 años');const pa=num('papp');if(pa!=null&&pa<0.4)o.gM.push('PAPP-A < 0,4 MoM');if(c.fuma&&cg!=null&&cg>=11)o.gM.push('Fumadora de 11 o más cigarrillos/día');if(v('as_Cocaína')&&v('as_Cocaína')!=='Nunca'&&!o.gM.includes('Consumo de cocaína durante el embarazo'))o.gM.push('Consumo de cocaína (ASSIST)');
+ o.gO=[...A('gO')];if(nul)o.gO.push('Nulípara');if(c.imc>=30)o.gO.push('IMC de 30 o más');if(c.fuma&&(cg==null||cg<=10))o.gO.push('Fumadora de hasta 10 cigarrillos/día');
+ o.peg=o.gM.length>0||o.gO.length>=3;return o};
+const AAS={alto:'aconsejar ácido acetilsalicílico 150 mg/día por la noche, desde la 12 SG y antes de la 16 SG, salvo contraindicación (indicación médica; PACACCE)',moderado:'aconsejar ácido acetilsalicílico a dosis baja como prevención (indicación médica; PACACCE)',bajo:'no precisa profilaxis con ácido acetilsalicílico'};
+OUT.pe=()=>{const r=R2();const f=[...r.peH.map(x=>x+' (alto)'),...r.peM];return box(r.pe==='alto'?'bad':r.pe==='moderado'?'warn':'ok','Riesgo '+r.pe,cap(AAS[r.pe])+'.',f)};
+OUT.peg=()=>{const r=R2();return box(r.peg?'warn':'ok',r.peg?'Riesgo de PEG':'Sin riesgo de PEG',r.peg?'Un factor mayor, o 3 o más de los otros: ecografía de biometría fetal en las 28-30 y 34-36 SG.':'Ningún factor mayor y menos de 3 de los otros.',[...r.gM.map(x=>x+' (mayor)'),...r.gO])};
+
+/* ---------- seguimiento común ---------- */
+const ALARM=['Sangrado vaginal','Pérdida de líquido amniótico o flujo maloliente','Dolor abdominal intenso o contracciones regulares antes de la 37 SG','Cefalea intensa o alteraciones visuales','Edemas bruscos de cara o manos','Fiebre de 38 °C o más','Disminución o ausencia de movimientos fetales','Disnea, dolor torácico o palpitaciones','Mareos o síncope','Dolor, edema o eritema en una pierna','Vómitos que impiden retener líquidos más de 8 horas','Ideación autolítica o tristeza o angustia intensas'];
+const SIGNOS=[['Sangrado por la vagina','más que unas manchas'],['Pérdida de líquido','o flujo con mal olor'],['Dolor de barriga fuerte','o contracciones regulares antes de la semana 37'],['Dolor de cabeza intenso','o lucecitas, visión borrosa o doble'],['Hinchazón brusca','de cara o manos'],['Fiebre','de 38 °C o más'],['El bebé se mueve menos','o deja de moverse'],['Falta de aire','dolor en el pecho o palpitaciones'],['Mareos o desmayos','que no se pasan'],['Una pierna hinchada','roja, caliente o dolorosa'],['Vómitos sin parar','sin retener líquidos más de 8 horas'],['Ideas de hacerse daño','o tristeza o angustia muy intensas (024)']];
+const sigBox=()=>`<div class="res warn"><b>Signos de alarma para explicar a la gestante</b>: acudir a urgencias o llamar al 112 si nota<ul>${SIGNOS.map(([a,b])=>`<li><b>${a}</b>, ${b}</li>`).join('')}</ul><span class="sub">Es el contenido de la hoja imprimible "Signos de alarma en el embarazo" de SanidadEdTech (Vera López).</span></div>`;
+const VGF=['Cribado previo registrado, sin incidencias','Cribado realizado en esta visita, negativo','Cribado realizado en esta visita, positivo: se activa el protocolo','Pendiente: no fue posible hablar a solas'];
+OUT.alarm=p=>{const a=A(p+'sint');if(!a.length)return '';let h='<div class="alert">Signos de alarma: valoración médica el mismo día (o urgencias de obstetricia según el signo y la edad gestacional).';if(a.some(x=>x.startsWith('Ideación')))h+=' Ideación autolítica: valoración inmediata del riesgo y derivación según protocolo; 024 y 112 si el riesgo es inminente.';return h+'</div>'};
+OUT.gan=p=>{const w=num(p+'peso'),w0=num('peso');if(w==null)return '';if(w0==null)return box('','—','Registra el peso de la primera visita para calcular la ganancia.');const g=w-w0,c=C();return box('',(g>=0?'+':'')+dec(g)+' kg','Ganancia desde la primera visita.'+(c.gan?' Ganancia total orientativa para su IMC: '+c.gan+' kg.':''))};
+OUT.fcf=p=>{const x=num(p+'fcf');if(x==null)return '';return x<110||x>160?box('bad',x+' lpm','FCF fuera de 110-160 lpm: comunicar de inmediato.'):box('ok',x+' lpm','FCF dentro de 110-160 lpm.')};
+OUT.au=p=>{const x=num(p+'au'),s=sgAt(v(p+'fecha'));if(x==null||!s)return '';const d=x-s.w;return Math.abs(d)>2?box('warn',dec(x,x%1?1:0)+' cm','Difiere más de 2 cm de las semanas de gestación ('+s.w+'): valorar ecografía de crecimiento. Regla orientativa; lo ideal es una gráfica de crecimiento.'):box('ok',dec(x,x%1?1:0)+' cm','Acorde con las semanas de gestación (± 2 cm, regla orientativa).')};
+const seg=(p,win,au)=>fs('Datos de la visita',`<div class="g">${inp(p+'fecha','Fecha de la visita','date')}</div><div data-o="sgv:${p}:${win}"></div>${grp(p+'id','',['Identificación inequívoca de la persona','Higiene de manos y uso correcto de guantes'])}${ta(p+'anam','Evolución desde la última visita','Cómo se encuentra, dudas, preocupaciones, cambios en la medicación...')}${grp(p+'sint','Síntomas o signos de alarma',ALARM)}<div data-o="alarm:${p}"></div>`)
+ +fs('Exploración',`<div class="g">${inp(p+'tas','TA sistólica (mmHg)','number','inputmode="numeric"')}${inp(p+'tad','TA diastólica (mmHg)','number','inputmode="numeric"')}</div><div data-o="ta:${p}"></div><div class="g">${inp(p+'peso','Peso (kg)','number','step="0.1" inputmode="decimal"')}${inp(p+'fcf','Frecuencia cardiaca fetal (lpm)','number','inputmode="numeric"')}${au?inp(p+'au','Altura uterina (cm)','number','step="0.5" inputmode="decimal"'):''}</div><div data-o="gan:${p}"></div><div data-o="fcf:${p}"></div>${au?`<div data-o="au:${p}"></div>${rad(p+'mov','Percepción de movimientos fetales',['Normal','Disminuida','Aún no los percibe'])}`:''}`)
+ +fs('Violencia de género y vulnerabilidad',`${rad(p+'vg','Cribado de violencia de género',VGF)}${ta(p+'vuln','Situación de vulnerabilidad social, económica o emocional')}`);
+const segR=p=>{const c=C(),s=sgAt(v(p+'fecha')),P=[];let t='';
+ t+=(c.edad!=null?'Mujer de '+c.edad+' años':'Mujer')+(c.fo?', '+c.fo:'')+(s?', gestación de '+s.t+' SG'+(v('fppEco')?' (FPP corregida por ecografía '+fd(fppB())+')':' según FUR (FPP '+fd(fppB())+')'):'')+'. ';
+ if(A(p+'id').length)t+=has(p+'id','Identificación inequívoca de la persona')?'Identificación inequívoca. ':'';
+ if(v(p+'anam'))t+=cap(v(p+'anam').replace(/\.$/,''))+'. ';
+ t+=A(p+'sint').length?'Refiere '+lst(A(p+'sint').map(lo))+': se comunica para valoración médica el mismo día. ':'Sin signos de alarma. ';
+ if(A(p+'sint').some(x=>x.startsWith('Ideación')))t+='Por la ideación autolítica se valora de inmediato el riesgo y se deriva según protocolo. ';
+ P.push(t);t='';const ex=[];
+ const a=num(p+'tas'),b=num(p+'tad');if(a!=null&&b!=null)ex.push('TA '+a+'/'+b+' mmHg');
+ const w=num(p+'peso'),w0=num('peso');if(w!=null)ex.push('peso '+dec(w)+' kg'+(w0!=null?' ('+(w-w0>=0?'+':'')+dec(w-w0)+' kg desde la primera visita)':''));
+ if(num(p+'fcf')!=null)ex.push('FCF '+v(p+'fcf')+' lpm');
+ if(num(p+'au')!=null)ex.push('altura uterina '+fmt(p+'au')+' cm');
+ if(ex.length)t+='Exploración: '+lst(ex)+'. ';
+ if(a!=null&&b!=null&&(a>=140||b>=90))t+='TA de 140/90 o más: se repite la medida y se comunica para valoración. ';
+ if(num(p+'fcf')!=null&&(num(p+'fcf')<110||num(p+'fcf')>160))t+='FCF fuera de rango: se comunica de inmediato. ';
+ if(v(p+'mov'))t+='Percepción de movimientos fetales: '+lo(v(p+'mov'))+'. ';
+ if(t)P.push(t);t='';
+ if(v(p+'vg'))t+='Violencia de género: '+lo(v(p+'vg'))+'. ';
+ if(v(p+'vuln'))t+='Vulnerabilidad: '+v(p+'vuln').replace(/\.$/,'')+'. ';
+ if(t)P.push(t);return P};
+
+/* ---------- plan, educación, cierre ---------- */
+const PL16=[{d:'[00208] Disposición para mejorar el proceso de maternidad',nic:['[5270] Apoyo emocional','[5510] Educación para la salud','[1100] Manejo de la nutrición'],noc:['[1402] Autocontrol de la ansiedad','[1800] Conocimiento: lactancia materna','[1855] Conocimiento: estilo de vida saludable','[1854] Conocimiento: dieta saludable','[1612] Control de peso']},{d:'[00206] Riesgo de perfusión tisular ineficaz (así figura en el Anexo 4)',nic:['[6680] Monitorización de los signos vitales'],noc:['[1928] Control del riesgo: hipertensión']}];
+const PL28=[{d:'[00208] Disposición para mejorar el proceso de maternidad',nic:['[5270] Apoyo emocional','[5510] Educación para la salud','[6530] Manejo de la inmunización/vacunación','[1100] Manejo de la nutrición','[6960] Cuidados prenatales'],noc:['[1402] Autocontrol de la ansiedad','[1855] Conocimiento: estilo de vida saludable','[1854] Conocimiento: dieta saludable','[1800] Conocimiento: lactancia materna','[1900] Conducta de vacunación','[1612] Control de peso','[1817] Conocimiento: parto y alumbramiento','[1500] Lazos afectivos padre-hijo']},PL16[1]];
+const planH=(p,PL)=>PL.map((x,i)=>fs(x.d,`${grp(p+'dx'+i,'',['Incluir este diagnóstico'])}${has(p+'dx'+i,'Incluir este diagnóstico')?grp(p+'nic'+i,'NIC',x.nic)+grp(p+'noc'+i,'NOC',x.noc):''}`)).join('');
+const planR=(p,PL)=>{const pl=[];PL.forEach((x,i)=>{if(has(p+'dx'+i,'Incluir este diagnóstico'))pl.push('NANDA '+x.d.replace(' (así figura en el Anexo 4)','')+(A(p+'nic'+i).length?'. NIC: '+A(p+'nic'+i).join('; '):'')+(A(p+'noc'+i).length?'. NOC: '+A(p+'noc'+i).join('; '):'')+'.')});if(v(p+'plan'))pl.push(v(p+'plan'));return pl.length?'Plan de cuidados:\n- '+pl.join('\n- '):''};
+const EDU12=['Explicación de los resultados de la analítica','Signos de alarma y cuándo acudir a urgencias','Sesiones de preparación para una gestación saludable (8-12 SG)','Contacto con prevención de riesgos laborales de su empresa','Hábitos de vida saludable','Beneficios de la lactancia materna','Grupos de preparación al nacimiento y crianza','Consentimiento informado de la ecografía de la 20 SG'];
+const EDU16=['Signos de alarma y cuándo acudir a urgencias','Hábitos de vida saludable, higiene y relaciones sexuales','Beneficios de la lactancia materna','Cambios físicos y emocionales del embarazo','Cambios en la relación de pareja y apoyo mutuo','Recursos y apoyo para madres y padres','Vínculo con el bebé','Movimientos fetales normales y cambios de patrón'];
+const EDU24=['Vacunación: dTpa (27-28 SG), gripe en campaña y COVID-19','Dormir de lado con almohadas a partir de la 28 SG','Movimientos fetales','Sesiones de preparación al nacimiento y crianza (28-36 SG)','Beneficios de la lactancia materna','Signos de alarma y cuándo acudir a urgencias','Hábitos de vida saludable'];
+const VAC=['dTpa administrada o citada (preferiblemente 27-28 SG)','Gripe (campaña anual, cualquier trimestre)','COVID-19 según protocolo vigente'];
+const PARTO=['Se informa de las opciones de parto y sus implicaciones','Se informa de las opciones de analgesia','Se ofrece elaborar el Plan de Parto y Nacimiento','Se facilita el consentimiento informado de analgesia epidural'];
+const eduH=(p,L)=>fs('Educación sanitaria',grp(p+'edu','',L)+sigBox())+fs('Derivaciones e interconsultas',grp(p+'der','',DER));
+const repUI=`<div class="row"><button class="btn p" id="copy" type="button">Copiar informe</button><button class="btn" id="regen" type="button">Regenerar desde los pasos</button><span class="cp" id="cpm" role="status"></span></div><textarea class="rep" id="rep" aria-label="Informe"></textarea>`;
+const inf=(p,citas)=>`<h2>Informe para la historia de salud</h2><p class="lead">Revisa y edita el texto antes de copiarlo. No se guarda en ningún sitio.</p>${fs('Cierre y firma',`<div class="g">${citas.map(([k,l])=>inp(k,l,'date')).join('')}</div><p class="sub" data-o="fechas"></p>${grp(p+'dse','',['Registro en el DSE','Información a la gestante y acompañante del resultado de la visita'])}<div class="g">${inp('firma','Nombre y apellidos del/la profesional')}${inp('colegiado','Nº de colegiado/a')}</div>${grp('nota','',['Añadir al pie la nota de guía formativa'])}`)}${repUI}${doc(BIB)}`;
+const cierre=(p,citas)=>{const P=[];let s='';
+ if(A(p+'edu').length)P.push('Educación sanitaria: '+lst(A(p+'edu').map(lo))+'.');
+ if(A(p+'der').length)s+='Derivaciones: '+lst(A(p+'der').map(lo))+'. ';
+ citas.forEach(([k,l])=>{if(v(k))s+=l+': '+fd(pd(v(k)))+'. '});
+ if(has(p+'dse','Registro en el DSE'))s+='Se registra en el DSE. ';
+ if(has(p+'dse','Información a la gestante y acompañante del resultado de la visita'))s+='Se informa a la gestante'+(v('acomp')?' y acompañante':'')+' del resultado de la visita. ';
+ if(s)P.push(s.trim());
+ if(v('firma')||v('colegiado'))P.push('Fdo.: '+v('firma')+(v('colegiado')?'. Nº colegiado/a: '+v('colegiado'):''));
+ if(has('nota','Añadir al pie la nota de guía formativa'))P.push('[Texto elaborado con una guía práctica interactiva de carácter formativo (SanidadEdTech, Vera López). Revisado por el/la profesional antes de su registro.]');
+ return P};
+const head=(t,p)=>t+'\nProceso Asistencial Embarazo, Parto y Puerperio (SSPA)\nFecha: '+fd(pd(v(p+'fecha'))||pd(today()))+'.';
+
+/* ---------- Resultados 1T y 11-13+6 SG ---------- */
+const C_R=[['rObs','Cita con obstetricia (11-13+6 SG)'],['rSig','Próxima cita en AP (16-18 SG)']];
+const V2=[
+ {t:'Analítica 1T',h:()=>`<h2>Resultados de la analítica del 1er trimestre</h2><p class="lead">Valoración de las pruebas solicitadas en la Visita 1 (actividad 3.22). Introduce los valores: cada uno se interpreta con los cortes del Proceso.</p>
+ ${fs('Visita',`<div class="g">${inp('rfecha','Fecha de la visita','date')}</div><div data-o="sgv:r:9-13"></div>${grp('rid','',['Identificación inequívoca de la persona'])}`)}
+ ${fs('Hemograma y bioquímica',`<div class="g">${lab('hb1','Hemoglobina','g/dL')}${lab('hto','Hematocrito','%')}${lab('vcm','VCM','fL')}${lab('plq','Plaquetas','×10³/µL')}${lab('leu','Leucocitos','×10³/µL')}${lab('fer','Ferritina (si se pidió)','ng/mL')}${lab('gluc','Glucemia basal','mg/dL')}</div>`)}
+ ${fs('Grupo, Rh y anticuerpos',`${rad('lgr','Grupo sanguíneo',['A','B','AB','O'])}${rad('lrh','Factor Rh',['Rh positivo','Rh negativo'])}${rad('lco','Coombs indirecto',['Negativo','Positivo'])}<div data-o="rh"></div>`)}
+ ${fs('Orina',`${rad('lpr','Proteinuria',['Negativa','Trazas','+','++ o más'])}${rad('luc','Urocultivo',['Negativo','Positivo (100.000 UFC/mL o más)','Contaminado','No realizado'])}${inp('lucg','Germen y antibiograma (si positivo)')}<div data-o="uc"></div>`)}
+ ${fs('Serologías',`${SER.map(([k,l,o])=>rad(k,l,o)).join('')}<div data-o="ser"></div>`)}
+ ${fs("Cribado de diabetes gestacional del 1er trimestre (si había factores de riesgo)",`<div class="g">${lab('os1',"Test de O'Sullivan (1 h)",'mg/dL')}</div>${sogIn('sga')}`)}
+ ${fs('Otros resultados',`${inp('ltsh','Función tiroidea (si se pidió)','text','placeholder="TSH y T4L con su rango de laboratorio"')}${ta('lotras','Otros')}`)}
+ ${doc('Cortes del Proceso: anemia con Hb < 11 g/dL en el 1er trimestre (ferritina si hay dudas); bacteriuria con 100.000 UFC/mL o más; O\'Sullivan positivo con 140 mg/dL o más; SOG de 100 g con cortes 105-190-165-145 mg/dL (dos valores alterados = DMG). El Proceso no fija corte de ferritina: algunas guías europeas usan < 30 µg/L (Breymann, 2017), aunque los umbrales publicados varían mucho, de 12 a 30 (Daru, 2017). Las pautas de antibiótico, penicilina o anti-D son prescripción médica: enfermería las detecta, informa, gestiona y registra.')}`},
+ {t:'Ecografía y riesgos',h:()=>`<h2>Visita de 11-13+6 SG</h2><p class="lead">Ecografía y cribado combinado los hace obstetricia. Aquí registras los resultados y valoras con la gestante los riesgos de preeclampsia y de feto pequeño (Tablas 4 y 5).</p>
+ ${fs('Ecografía del 1er trimestre',`<div class="g">${inp('rlcc','LCC (mm)','number','inputmode="decimal"')}${inp('fppEco','FPP corregida por ecografía','date')}</div>${rad('rfetos','Número de fetos',['Único','Gemelar','Más de 2'])}${rad('rlat','Actividad cardiaca',['Presente','Ausente'])}`)}
+ ${fs('Cribado combinado del 1er trimestre',`${rad('ccr','Resultado',['Bajo riesgo','Riesgo elevado: se ofrece test de ADN fetal libre','No aceptado','No se pudo realizar','Pendiente'])}<div class="g">${lab('papp','PAPP-A','MoM')}</div>`)}
+ ${fs('Riesgo de preeclampsia (Tabla 4)',`${grp('peH','Alto riesgo (basta uno)',PE_H)}${grp('peM','Riesgo moderado (cuenta si hay más de uno)',PE_M)}<div data-o="pe"></div>`)}
+ ${fs('Riesgo de feto pequeño para la edad gestacional (Tabla 5)',`${grp('gM','Factores mayores (basta uno)',PEG_M)}${grp('gO','Otros factores (3 o más)',PEG_O)}<div data-o="peg"></div>`)}
+ ${doc('Se cuentan solos: embarazo múltiple, nulípara, edad, IMC de la primera visita, reproducción asistida, la última TA registrada, tabaco, cocaína (ASSIST) y PAPP-A. En el ensayo ASPRE, 150 mg/día de aspirina desde las 11-14 SG en gestantes de alto riesgo redujo la preeclampsia pretérmino del 4,3 % al 1,6 % (Rolnik, 2017). El Proceso indica tomarla por la noche y empezar antes de la 16 SG.')}`},
+ {t:'Educación y plan',h:()=>`<h2>Educación, plan y derivaciones</h2><p class="lead">Información a la gestante y citas (actividades 3.23 a 3.25 y 5.12 a 5.17).</p>${eduH('r',EDU12)}${fs('Plan de cuidados',ta('rplan','Revisión de NIC y NOC de la Visita 1'))}`},
+ {t:'Informe',h:()=>inf('r',C_R)}];
+const labR=()=>{const a=[],n=(k,l,u)=>{if(num(k)!=null)a.push(l+' '+fmt(k)+' '+u)};
+ n('hb1','Hb','g/dL');n('hto','Hto','%');n('vcm','VCM','fL');n('plq','plaquetas','×10³/µL');n('leu','leucocitos','×10³/µL');n('fer','ferritina','ng/mL');n('gluc','glucemia basal','mg/dL');
+ if(v('lgr')||v('lrh'))a.push('grupo '+[v('lgr'),v('lrh')].filter(Boolean).join(' '));
+ if(v('lco'))a.push('Coombs indirecto '+lo(v('lco')));
+ if(v('lpr'))a.push('proteinuria '+(v('lpr')==='Negativa'||v('lpr')==='Trazas'?lo(v('lpr')):v('lpr')));
+ if(v('luc'))a.push('urocultivo '+lo(v('luc'))+(v('lucg')?' ('+v('lucg')+')':''));
+ SER.forEach(([k,l])=>{if(v(k)&&v(k)!=='No solicitada')a.push(lo(l)+' '+lo(v(k)))});
+ n('os1',"O'Sullivan",'mg/dL');
+ const sg=sogE('sga');if(sg)a.push('SOG '+sg.vs.join('-')+' mg/dL');
+ if(v('ltsh'))a.push('función tiroidea: '+v('ltsh'));
+ const P=[];if(a.length)P.push('Analítica del 1er trimestre: '+a.join('; ')+'.'+(v('lotras')?' '+cap(v('lotras').replace(/\.$/,''))+'.':''));
+ const val=[];['hb1','hto','vcm','plq','leu','fer','gluc','os1'].forEach(k=>{const x=num(k);if(x!=null){const[c,t]=LR[k](x);if(c!=='ok')val.push(t)}});
+ const st=sogT('sga');if(st)val.push(st[1]);
+ [...rhE('lco'),...ucE(),...serE()].forEach(([c,t])=>{if(c!=='ok')val.push(t)});
+ if(a.length)P.push(val.length?'Valoración: '+val.join(' '):'Resultados dentro de la normalidad.');
+ return P};
+const rep2=()=>{const P=[head('VALORACIÓN DE ENFERMERÍA. RESULTADOS DEL 1ER TRIMESTRE Y VISITA DE 11-13+6 SG','r')];const c=C(),s=sgAt(v('rfecha'));
+ P.push((c.edad!=null?'Mujer de '+c.edad+' años':'Mujer')+(c.fo?', '+c.fo:'')+(s?', gestación de '+s.t+' SG':'')+'.'+(has('rid','Identificación inequívoca de la persona')?' Identificación inequívoca.':''));
+ P.push(...labR());
+ let t='';const eco=[];if(v('rlcc'))eco.push('LCC '+fmt('rlcc')+' mm');if(v('rfetos'))eco.push('gestación '+lo(v('rfetos')==='Único'?'única':v('rfetos').toLowerCase()));if(v('rlat'))eco.push('actividad cardiaca '+lo(v('rlat')));
+ if(eco.length)t+='Ecografía del 1er trimestre: '+lst(eco)+'. ';if(v('fppEco'))t+='FPP corregida por ecografía: '+fd(pd(v('fppEco')))+'. ';
+ if(v('ccr'))t+='Cribado combinado del 1er trimestre: '+lo(v('ccr'))+(num('papp')!=null?' (PAPP-A '+fmt('papp')+' MoM)':'')+'. ';
+ if(t)P.push(t);
+ const r=R2();const f=[...r.peH,...r.peM].map(lo);
+ if(A('peH').length||A('peM').length||A('gM').length||A('gO').length||v('ccr')||v('rlcc')){P.push('Riesgo de preeclampsia '+r.pe+(f.length?' ('+lst(f)+')':'')+': '+AAS[r.pe]+'. '+(r.peg?'Riesgo de feto pequeño para la edad gestacional ('+lst([...r.gM,...r.gO].map(lo))+'): ecografía de biometría fetal en las 28-30 y 34-36 SG.':'Sin criterios de riesgo de feto pequeño para la edad gestacional.'))}
+ if(v('rplan'))P.push('Plan de cuidados: '+v('rplan').replace(/\.$/,'')+'.');
+ P.push(...cierre('r',C_R));return P.filter(Boolean).map(x=>x.trim()).join('\n\n')};
+
+/* ---------- 16-18 SG ---------- */
+const C_Q=[['qSig','Próxima cita en AP (24-26 SG)']];
+OUT.q2t=()=>{const r=[],s=sgAt(v('qfecha'));
+ if(v('ccr')==='No se pudo realizar'||!v('ccr'))r.push(s&&(s.w>17)?['warn','Sin cribado combinado del 1er trimestre y ya pasada la 17+6 SG: comunicar a obstetricia.']:['warn','Sin cribado combinado del 1er trimestre registrado: ofrecer el cribado bioquímico del 2º trimestre hasta la 17+6 SG, con su consentimiento informado.']);
+ const u=v('luc');if(!u||u==='No realizado')r.push(['warn','Urocultivo pendiente: solicitarlo (al menos una vez entre las 12 y 16 SG).']);else if(u.startsWith('Positivo'))r.push(['warn','Bacteriuria previa: comprobar el urocultivo de control tras el tratamiento.']);
+ const os=num('os1'),sg=sogT('sga');if(os!=null&&os>=140&&!sg)r.push(['warn',"O'Sullivan del 1er trimestre positivo sin SOG registrada: comprobar que se ha realizado."]);
+ if(!r.length)r.push(['ok','Sin pruebas pendientes en esta visita.']);return lst2(r)};
+const V3=[
+ {t:'Seguimiento',h:()=>`<h2>Visita de 16-18 SG</h2><p class="lead">Actualización de la anamnesis, exploración con auscultación fetal y cribado de violencia (actividades 6.1 a 6.5).</p>${seg('q','16-18',false)}${doc('La FCF normal está entre 110 y 160 lpm. En esta visita no hay analítica de rutina: se revisa lo que quedó pendiente del 1er trimestre. Antes de pesar, ofrece la opción a la gestante (actividad 5.4.2).')}`},
+ {t:'Riesgos y pruebas',h:()=>`<h2>Reevaluación de riesgos y pruebas pendientes</h2><p class="lead">Preeclampsia en el 2º trimestre (actividad 6.6) y cribados que falten (actividad 6.7).</p>
+ ${fs('Riesgo de preeclampsia',`${grp('peH','Alto riesgo (basta uno)',PE_H)}${grp('peM','Riesgo moderado (cuenta si hay más de uno)',PE_M)}<div data-o="pe"></div>${rad('qaas','Ácido acetilsalicílico',['Ya lo toma','Se comunica para su indicación','No procede'])}`)}
+ ${fs('Pruebas pendientes',`<div data-o="q2t"></div>${ta('qres','Resultados revisados u otras pruebas')}`)}
+ ${doc('Los factores se comparten con la visita de 11-13+6 SG: si cambias algo aquí, se actualiza allí. La aspirina en el alto riesgo debe empezar antes de la 16 SG; si la gestante llega sin ella y tiene criterios, comunícalo cuanto antes.')}`},
+ {t:'Educación y plan',h:()=>`<h2>Educación y plan de cuidados</h2><p class="lead">Contenidos de las actividades 6.8 a 6.10 y plan del Anexo 4 (visita de 16-18 SG).</p>${eduH('q',EDU16)}${planH('q',PL16)}${ta('qplan','Actividades o resultados adicionales')}`},
+ {t:'Informe',h:()=>inf('q',C_Q)}];
+const rep3=()=>{const P=[head('VALORACIÓN DE ENFERMERÍA. VISITA DE 16-18 SG','q'),...segR('q')];const r=R2();
+ let t='Riesgo de preeclampsia '+r.pe+': '+AAS[r.pe]+'.';if(v('qaas'))t+=' Ácido acetilsalicílico: '+lo(v('qaas'))+'.';P.push(t);
+ const pend=[];if(v('ccr')==='No se pudo realizar'||!v('ccr'))pend.push('se ofrece cribado bioquímico del 2º trimestre (hasta las 17+6 SG)');const u=v('luc');if(!u||u==='No realizado')pend.push('se solicita urocultivo');
+ if(pend.length)P.push('Pruebas: '+lst(pend)+'.');if(v('qres'))P.push(cap(v('qres').replace(/\.$/,''))+'.');
+ P.push(planR('q',PL16),...cierre('q',C_Q));return P.filter(Boolean).map(x=>x.trim()).join('\n\n')};
+
+/* ---------- 24-28 SG ---------- */
+const C_X=[['xVac','Cita de vacunación dTpa'],['xAntiD','Cita para gammaglobulina anti-D'],['xRes','Visita de resultados (28-30 SG)'],['xSig','Próxima cita en AP (35-37 SG)']];
+const dmgPlan=()=>{const o=num('os1'),s=sogE('sga');if(s&&s.n>=2)return 'DMG ya diagnosticada en el 1er trimestre: seguimiento según el protocolo de diabetes y embarazo';if(o!=null&&o>=140&&s&&s.n<2)return "SOG diagnóstica directa (sin O'Sullivan) entre las 24 y 28 SG, en ayunas";return "Test de O'Sullivan entre las 24 y 28 SG (cribado universal, sin ayunas)"};
+const xPr=()=>{const l=['Hemograma (cribado de anemia en la 28 SG)',dmgPlan(),'Coombs indirecto en la 28 SG'];return l};
+OUT.xpr=()=>`<table class="stack"><thead><tr><th>Solicitar</th></tr></thead><tbody>${xPr().map(n=>`<tr><td><label class="ch1"><input type="checkbox" data-neg="xprNo" value="${esc(n)}" ${A('xprNo').includes(n)?'':'checked'}> ${esc(n)}</label></td></tr>`).join('')}</tbody></table>`;
+OUT.tvp28=()=>{const n=C().tvp.length;return n===3?box('warn','3 factores de TVP','En la primera visita tenía 3 factores: considerar HBPM profiláctica desde la 28 SG.'):n>=4?box('bad',n+' factores de TVP','Con 4 o más debería llevar HBPM desde el 1er trimestre: comprobarlo.'):box('ok',n+' factor'+(n===1?'':'es')+' de TVP','Sin indicación de profilaxis: movilización e hidratación.')};
+const V4=[
+ {t:'Seguimiento',h:()=>`<h2>Visita de 24-26 SG</h2><p class="lead">Anamnesis, exploración con auscultación fetal, altura uterina y movimientos fetales (actividades 8.1 a 8.5), y repetición de la EPDS (8.3.1).</p>${seg('x','24-26',true)}
+ ${fs('EPDS (repetición), últimos 7 días',`${scale('e2',EPDS)}<div data-o="epds:e2"></div>${ta('xsm','Actuación realizada (si es positiva)')}`)}
+ ${doc('El Proceso propone medir la altura uterina desde la 24 SG (cada 2 semanas o más) en el embarazo simple. Su sensibilidad para detectar fetos pequeños es baja (Heazell, 2019): una medida discordante es motivo de ecografía, no un diagnóstico.')}`},
+ {t:'Pruebas y vacunas',h:()=>`<h2>Pruebas y vacunación</h2><p class="lead">Se solicitan ahora y se valoran en la visita de 28-30 SG (actividades 8.6 y 8.7).</p>
+ ${fs('Analítica a solicitar',`<div data-o="xpr"></div><div data-o="rh"></div>`)}
+ ${fs('Vacunación',grp('xvac','',VAC))}
+ ${fs('Profilaxis de TVP',`<div data-o="tvp28"></div>`)}
+ ${doc("Cribado de DMG: O'Sullivan universal entre las 24 y 28 SG, también si fue negativo en el 1er trimestre. Si en el 1er trimestre el O'Sullivan fue positivo y la SOG normal, se repite directamente la SOG. El O'Sullivan no requiere ayunas; la SOG sí. La dTpa se pone en cada embarazo, mejor entre la 27 y 28 SG.")}`},
+ {t:'Resultados 28 SG',h:()=>`<h2>Resultados de la 28 SG</h2><p class="lead">Valoración en la visita de 28-30 SG (actividades 9.4 a 9.9). Si aún no tienes los resultados, deja este paso vacío.</p>
+ ${fs('Analítica',`<div class="g">${inp('xrfecha','Fecha de los resultados','date')}${lab('hb2','Hemoglobina','g/dL')}${lab('hto2','Hematocrito','%')}${lab('vcm2','VCM','fL')}${lab('plq2','Plaquetas','×10³/µL')}${lab('os2',"Test de O'Sullivan (1 h)",'mg/dL')}</div>${sogIn('sgb')}${rad('lco2','Coombs indirecto 28 SG',['Negativo','Positivo'])}<div data-o="rh2"></div>${rad('xantid','Gammaglobulina anti-D',['Administrada','Citada','No procede'])}`)}
+ ${fs('Preferencias de parto',grp('xparto','',PARTO))}
+ ${doc('Anemia en la 28 SG con Hb < 10,5 g/dL (un corte distinto al de 11 del 1er trimestre). Anti-D: 300 µg (1500 UI) en la 28 SG si es Rh negativo con Coombs indirecto negativo. Desde la 28 SG se habla de preferencias de parto y analgesia, y se ofrece el Plan de Parto y Nacimiento.')}`},
+ {t:'Educación y plan',h:()=>`<h2>Educación y plan de cuidados</h2><p class="lead">Contenidos de las actividades 8.7 a 8.12 y plan del Anexo 4 (visitas de 24-26 y 28-30 SG).</p>${eduH('x',EDU24)}${planH('x',PL28)}${ta('xplan','Actividades o resultados adicionales')}`},
+ {t:'Informe',h:()=>inf('x',C_X)}];
+const rep4=()=>{const P=[head('VALORACIÓN DE ENFERMERÍA. VISITA DE 24-28 SG','x'),...segR('x')];
+ const e=sc('e2',10);if(e.c){P.push('EPDS (repetición) '+e.s+'/30'+(e.full?'':' (incompleta)')+' ('+(e.s>=13?'alta probabilidad de depresión':e.s>=10?'riesgo moderado':'baja probabilidad')+')'+(v('e29')!==''&&+v('e29')>0?'; ítem 10 puntuado ('+v('e29')+')':'; ítem 10 sin puntuación')+'.'+(v('xsm')?' Actuación: '+v('xsm').replace(/\.$/,'')+'.':''))}
+ const pr=xPr().filter(x=>!A('xprNo').includes(x));if(pr.length)P.push('Se solicita: '+lst(pr.map(x=>x.startsWith('Coombs')?x:lo(x)))+'.');
+ if(A('xvac').length)P.push('Vacunación: '+lst(A('xvac').map(lo))+'.');
+ const n=C().tvp.length;if(n===3)P.push('Tres factores de riesgo de TVP en la primera visita: se comunica para valorar HBPM profiláctica desde la 28 SG.');
+ const a=[];if(num('hb2')!=null)a.push('Hb '+fmt('hb2')+' g/dL');[['hto2','Hto','%'],['vcm2','VCM','fL'],['plq2','plaquetas','×10³/µL']].forEach(([k,l,u])=>{if(num(k)!=null)a.push(l+' '+fmt(k)+' '+u)});if(num('os2')!=null)a.push("O'Sullivan "+fmt('os2')+' mg/dL');const sg=sogE('sgb');if(sg)a.push('SOG '+sg.vs.join('-')+' mg/dL');if(v('lco2'))a.push('Coombs indirecto '+lo(v('lco2')));
+ if(a.length){const val=[];['hb2','hto2','vcm2','plq2','os2'].forEach(k=>{const x=num(k);if(x!=null){const[c,t]=LR[k](x);if(c!=='ok')val.push(t)}});const st=sogT('sgb');if(st)val.push(st[1]);if(v('lco2'))rhE('lco2').forEach(([c,t])=>{if(c!=='ok')val.push(t)});
+  P.push('Resultados de la 28 SG'+(v('xrfecha')?' ('+fd(pd(v('xrfecha')))+')':'')+': '+a.join('; ')+'. '+(val.length?'Valoración: '+val.join(' '):'Resultados dentro de la normalidad.'))}
+ if(v('xantid'))P.push('Gammaglobulina anti-D: '+lo(v('xantid'))+'.');
+ if(A('xparto').length)P.push(lst(A('xparto').map((x,i)=>i?lo(x):x))+'.');
+ P.push(planR('x',PL28),...cierre('x',C_X));return P.filter(Boolean).map(x=>x.trim()).join('\n\n')};
+
+/* ---------- calculadoras ---------- */
+const kFpp=()=>{const f=pd(v('kfur'));return f?addD(f,280):fppB()};
+const kSG=()=>{const f=kFpp(),d=pd(v('kfecha'))||pd(today());if(!f)return null;const n=280-Math.round((f-d)/864e5);return n<0?null:{n,w:Math.floor(n/7),d:n%7,t:Math.floor(n/7)+'+'+(n%7)}};
+const VENT=[['Visita 1 en AP',8,10],['Analítica del 1er trimestre',9,11],['Ecografía y cribado combinado',11,13.86],['Urocultivo (si falta)',12,16],['Visita en AP',16,18],['Ecografía morfológica',18,20.86],['Visita en AP',24,26],["O'Sullivan universal",24,28],['dTpa (preferible)',27,28],['Anti-D si Rh negativo',28,28],['Visita de resultados en AP',28,30],['Ecografía de 3er trimestre',34,36],['Visita en AP',35,37],['Visita en AP',39,40]];
+OUT.kedad=()=>{const s=kSG(),f=kFpp();if(!f)return box('','—','Introduce la FUR (o rellénala en la Visita 1).');if(!s)return box('warn','—','La fecha elegida es anterior a la FUR.');const tri=s.w<14?'1er':s.w<28?'2º':'3er',fal=Math.round((f-(pd(v('kfecha'))||pd(today())))/864e5);return box(s.w>42?'bad':'ok',s.t+' SG',`${tri} trimestre. FPP: <b>${fd(f)}</b>${fal>=0?' (faltan '+fal+' días)':' (superada hace '+(-fal)+' días)'}.`)};
+OUT.ksem=()=>{const f=kFpp(),n=num('kN');if(!f||n==null)return '';const d=addD(f,Math.round(n*7)-280);return box('',fd(d),'Fecha en la que cumple '+String(n).replace('.',',')+' SG (+0 días).')};
+OUT.kcal=()=>{const f=kFpp();if(!f)return '';const at=x=>addD(f,Math.round(x*7)-280),sg=x=>Math.floor(x)+(x%1?'+6':'');return `<div class="scroll"><table><thead><tr><th>Actividad</th><th>SG</th><th>Fechas</th></tr></thead><tbody>${VENT.map(([a,i,j])=>`<tr><td>${a}</td><td>${i===j?i:sg(i)+' a '+sg(j)}</td><td>${fd(at(i))}${i===j?'':' – '+fd(at(j))}</td></tr>`).join('')}</tbody></table></div>`};
+OUT.klcc=()=>{const l=num('klcc');if(l==null)return '';if(l<5||l>84)return box('warn','Fuera de rango','La fórmula se usa con LCC entre unos 5 y 84 mm; por encima de 84 mm se data por circunferencia cefálica.');const dd=Math.round(8.052*Math.sqrt(l)+23.73),fe=pd(v('kfeco'))||pd(today()),fpp=addD(fe,280-dd);let t='FPP por ecografía: <b>'+fd(fpp)+'</b>.';const fu=pd(v('kfur'))||pd(v('fur'));if(fu){const dif=Math.round((fpp-addD(fu,280))/864e5);t+=' Diferencia con la FPP por FUR: '+(dif>0?'+':'')+dif+' días. La decisión de redatar la toma obstetricia según su protocolo.'}return box('ok',Math.floor(dd/7)+'+'+(dd%7)+' SG',t)};
+const IOM=[[18.5,'bajo peso',12.5,18,0.44,0.58],[25,'normopeso',11.5,16,0.35,0.5],[30,'sobrepeso',7,11.5,0.23,0.33],[99,'obesidad',5,9,0.17,0.27]];
+OUT.kimc=()=>{const p0=num('kp0'),t=num('kt');if(!p0||!t)return '';const i=p0/((t/100)**2),c=IOM.find(x=>i<x[0]);let h=box(i<18.5||i>=30?'warn':'ok',dec(i)+' kg/m²',`${cap(c[1])}. Ganancia total recomendada: ${dec(c[2]).replace(',0','')}-${dec(c[3]).replace(',0','')} kg; en el 2º y 3er trimestre, ${dec(c[4],2)}-${dec(c[5],2)} kg/semana (IOM 2009).`);const pa=num('kpa'),s=kSG();if(pa&&s){const w=s.n/7,lo_=w<=13?0:0.5+c[4]*(w-13),hi=w<=13?2:2+c[5]*(w-13),g=pa-p0;h+=box(g<lo_?'warn':g>hi?'warn':'ok',(g>=0?'+':'')+dec(g)+' kg',`Ganancia actual a las ${s.t} SG. ${w<=13?'En el 1er trimestre se esperan 0,5-2 kg en total':'Rango orientativo para esta semana: '+dec(lo_)+'-'+dec(hi)+' kg'}${g<lo_?': por debajo':g>hi?': por encima':''}.`)}return h};
+OUT.ktam=()=>{const a=num('ktas'),b=num('ktad');if(a==null||b==null)return '';const m=(a+2*b)/3;return box(a>=140||b>=90?'bad':'ok',dec(m,0)+' mmHg','TAM = (TAS + 2 × TAD) / 3.'+(a>=140||b>=90?' TA de 140/90 o más: repetir y comunicar.':''))};
+OUT.kcaf=()=>{const c=num('kc1')||0,t=num('kc2')||0,o=num('kc3')||0;if(!c&&!t&&!o)return '';const m=c*60+t*50+o*50;return box(m>300?'warn':'ok',m+' mg/día',m>300?'Supera los 300 mg/día: aconsejar reducir (riesgo de pérdida gestacional y de bajo peso al nacer).':'Por debajo de 300 mg/día.')};
+OUT.kalc=()=>{const ml=num('kml'),g=num('kgr'),n=num('kn')||1;if(!ml||g==null)return '';const gr=ml*g/100*0.8*n;return box(gr>0?'warn':'ok',dec(gr)+' g · '+dec(gr/10)+' UBE','Gramos = ml × graduación / 100 × 0,8. En España 1 UBE = 10 g. En el embarazo la opción más segura es no beber nada.')};
+OUT.ktab=()=>{const c=num('kcg'),a=num('kan');if(!c||!a)return '';return box('',dec(c/20*a)+' paquetes-año','(cigarrillos/día ÷ 20) × años fumando.')};
+OUT.kglu=()=>{const a=num('kmg'),b=num('kmm');const r=[];if(a!=null)r.push(box('',dec(a/18.02)+' mmol/L',fmt('kmg')+' mg/dL ÷ 18,02.'));if(b!=null)r.push(box('',dec(b*18.02,0)+' mg/dL',fmt('kmm')+' mmol/L × 18,02.'));return r.join('')};
+OUT.khb=()=>{const a=num('khb');if(a==null)return '';return box('',dec(a*10,0)+' g/L','Hb '+fmt('khb')+' g/dL × 10. Para mmol/L (Hb): × 0,6206 = '+dec(a*0.6206,2)+' mmol/L.')};
+const CALC={t:'Calculadoras',h:()=>{if(!v('kfur')&&v('fur'))S.kfur=v('fur');if(!v('kfecha'))S.kfecha=today();if(!v('kp0')&&v('peso'))S.kp0=v('peso');if(!v('kt')&&v('talla'))S.kt=v('talla');return `<h2>Calculadoras</h2><p class="lead">Herramientas rápidas para la consulta. Si ya rellenaste la Visita 1, la FUR, el peso y la talla aparecen precargados; puedes cambiarlos sin afectar a las visitas.</p>
+ ${fs('Edad gestacional y fecha probable de parto',`<div class="g">${inp('kfur','FUR','date')}${inp('kfecha','Fecha de cálculo','date')}</div><div data-o="kedad"></div><div class="g">${inp('kN','¿Qué día cumple la semana...? (SG)','number','step="1" min="4" max="42" inputmode="numeric"')}</div><div data-o="ksem"></div>`)}
+ ${fs('Calendario del Proceso',`<div data-o="kcal"></div><p class="sub">Ventanas del Proceso Asistencial calculadas con la FPP de arriba.</p>`)}
+ ${fs('Edad gestacional por ecografía (LCC)',`<div class="g">${inp('klcc','LCC (mm)','number','step="0.1" inputmode="decimal"')}${inp('kfeco','Fecha de la ecografía','date')}</div><div data-o="klcc"></div>`)}
+ ${fs('IMC y ganancia de peso',`<div class="g">${inp('kp0','Peso pregestacional o de la 1ª visita (kg)','number','step="0.1" inputmode="decimal"')}${inp('kt','Talla (cm)','number','inputmode="numeric"')}${inp('kpa','Peso actual (kg)','number','step="0.1" inputmode="decimal"')}</div><div data-o="kimc"></div>`)}
+ ${fs('Tensión arterial media',`<div class="g">${inp('ktas','TAS (mmHg)','number','inputmode="numeric"')}${inp('ktad','TAD (mmHg)','number','inputmode="numeric"')}</div><div data-o="ktam"></div>`)}
+ ${fs('Cafeína diaria',`<div class="g">${inp('kc1','Cafés al día (60 mg)','number','min="0" inputmode="numeric"')}${inp('kc2','Tés al día (50 mg)','number','min="0" inputmode="numeric"')}${inp('kc3','Colas o tés helados al día (50 mg)','number','min="0" inputmode="numeric"')}</div><div data-o="kcaf"></div>`)}
+ ${fs('Alcohol: gramos y UBE',`<div class="g">${inp('kml','Volumen por consumición (ml)','number','inputmode="numeric"')}${inp('kgr','Graduación (% vol)','number','step="0.1" inputmode="decimal"')}${inp('kn','Nº de consumiciones','number','min="1" inputmode="numeric"')}</div><div data-o="kalc"></div>`)}
+ ${fs('Tabaco: paquetes-año',`<div class="g">${inp('kcg','Cigarrillos al día','number','inputmode="numeric"')}${inp('kan','Años fumando','number','inputmode="numeric"')}</div><div data-o="ktab"></div>`)}
+ ${fs('Conversión de unidades',`<div class="g">${inp('kmg','Glucosa (mg/dL)','number','step="any" inputmode="decimal"')}${inp('kmm','Glucosa (mmol/L)','number','step="any" inputmode="decimal"')}${inp('khb','Hemoglobina (g/dL)','number','step="any" inputmode="decimal"')}</div><div data-o="kglu"></div><div data-o="khb"></div>`)}
+ ${doc('Naegele: FPP = FUR + 280 días. LCC: fórmula de Robinson y Fleming (1975), días = 8,052 × √LCC (mm) + 23,73; una sola medida data con un error de unos ±5 días (PMID 1182090, <a href="https://doi.org/10.1111/j.1471-0528.1975.tb00710.x">doi:10.1111/j.1471-0528.1975.tb00710.x</a>). Ganancia de peso: rangos del Institute of Medicine (2009), con 0,5-2 kg en el 1er trimestre. Cafeína: valores del Anexo 1 del Proceso (café 60 mg; té, cola o té helado 50 mg). Ninguna calculadora sustituye a la valoración clínica.')}`}};
+/* ---------- guía de exploración física ---------- */
+const EXP=[
+ {t:'Tensión arterial',d:0,h:42,q:'En todas las visitas (5.4.1)',c:'Dispositivo validado, sentada tras 5 minutos de reposo, brazo apoyado a la altura del corazón y manguito de la talla adecuada. Registrar en la HS. Con 140/90 mmHg o más, repetir la toma y comunicar.'},
+ {t:'Peso, talla e IMC',d:0,h:42,q:'Ofrecer en todas las visitas (5.4.2)',c:'Ofrecer la opción de pesarse, sin imponerla. Talla e IMC en la primera visita; después, ganancia de peso respecto al peso inicial.'},
+ {t:'Latido fetal con Doppler portátil',d:10,h:42,q:'Puede oírse desde unas 10-12 SG; el Proceso lo pauta desde la visita de 16-18 SG (6.5)',c:'Antes de las 12 SG no oírlo es frecuente y no indica un problema: la vitalidad en el 1er trimestre la confirma la ecografía.'},
+ {t:'Latido fetal con estetoscopio de Pinard',d:20,h:42,q:'Desde unas 20 SG',c:'Campana sobre el dorso fetal, oído apoyado sin tocar el estetoscopio con la mano. Útil para enseñar; en consulta se usa sobre todo el Doppler.'},
+ {t:'Percepción de movimientos fetales',d:18,h:42,q:'La gestante empieza a notarlos hacia las 18-20 SG; el Proceso los valora desde la 24 SG (8.5.3)',c:'Preguntar por su patrón habitual. No hay un número normal de movimientos: lo importante es un cambio o una disminución.'},
+ {t:'Altura uterina',d:24,h:42,q:'Ofrecer tras la 24 SG, cada 2 semanas o más (8.5.2)',c:'Vejiga vacía, decúbito supino. Cinta métrica desde el borde superior de la sínfisis del pubis hasta el fondo uterino, con los números hacia abajo para no sesgar la lectura. Orientativo: los cm se parecen a las SG ± 2 cm.'},
+ {t:'Presentación fetal (palpación abdominal)',d:36,h:42,q:'A las 36 SG o después (12.5.1)',c:'Maniobras de Leopold para situación, presentación y posición. Antes de la 36 SG la presentación cambia y no se valora de rutina. Si se sospecha presentación de nalgas, confirmar por ecografía.'},
+ {t:'Edemas y miembros inferiores',d:0,h:42,q:'Cuando haya síntomas o factores de riesgo',c:'Edema brusco de cara o manos con TA elevada orienta a preeclampsia. Pierna unilateral roja, caliente o dolorosa orienta a TVP. Valorar varices (factores de TVP de la Tabla 3).'}];
+OUT.xsg=()=>{const n=num('xsgw');const w=n!=null?n:(sgAt(today())||{}).w;if(w==null)return box('','—','Escribe la semana de gestación o rellena la FUR en la Visita 1.');const L=EXP.filter(e=>w>=e.d&&w<=e.h),N=EXP.filter(e=>w<e.d);return box('ok',w+' SG','Qué toca explorar en esta semana:',L.map(e=>e.t))+(N.length?box('','Más adelante',N.map(e=>e.t+' (desde la '+e.d+' SG)').join('; ')+'.'):'')};
+const FUNDUS=[[12,'Justo por encima de la sínfisis del pubis'],[16,'Entre la sínfisis y el ombligo'],[20,'A la altura del ombligo'],[28,'Unos 8 cm por encima del ombligo'],[36,'Cerca del apéndice xifoides'],[40,'Desciende algo por el encajamiento']];
+OUT.xfun=()=>{const n=num('xsgw');const w=n!=null?n:(sgAt(today())||{}).w;const y={12:300,16:245,20:190,28:130,36:70,40:96};const ks=Object.keys(y).map(Number);let fy=null;if(w!=null&&w>=12){const k=ks.filter(x=>x<=w).pop(),k2=ks.find(x=>x>w);fy=k2?y[k]+(y[k2]-y[k])*(w-k)/(k2-k):y[40]}
+ const dop=w==null?null:w<16?{x:150,y:310,t:'Doppler: línea media, justo encima del pubis, inclinado hacia abajo'}:w<28?{x:150,y:Math.max(fy+60,200),t:'Doppler: línea media, por debajo del fondo uterino'}:{x:115,y:230,t:'Doppler: sobre el dorso fetal (lateral, tras palpar)'};
+ return `<svg viewBox="0 0 340 360" width="100%" style="max-width:400px;display:block" role="img" aria-label="Altura del fondo uterino según la semana de gestación"><path d="M95 20 C60 120 55 260 80 345 M205 20 C240 120 245 260 220 345" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="150" cy="190" r="4" fill="currentColor"/><text x="142" y="194" font-size="11" fill="currentColor" text-anchor="end" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">ombligo</text><path d="M120 320 Q150 335 180 320" fill="none" stroke="currentColor" stroke-width="2"/><text x="132" y="350" font-size="11" fill="currentColor">pubis</text><path d="M138 30 L150 45 L162 30" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="132" y="40" font-size="11" fill="currentColor" text-anchor="end">xifoides</text>${ks.map(k=>`<line x1="40" x2="70" y1="${y[k]}" y2="${y[k]}" stroke="currentColor" opacity=".5"/><text x="8" y="${y[k]+4}" font-size="11" fill="currentColor">${k} SG</text>`).join('')}${fy!=null?`<path d="M95 ${fy+40} Q150 ${fy-25} 205 ${fy+40}" fill="none" stroke="var(--red)" stroke-width="3"/><text x="248" y="${fy+14}" font-size="12" font-weight="700" fill="var(--red)">fondo ${w} SG</text>`:''}${dop&&w>=10?`<circle cx="${dop.x}" cy="${dop.y}" r="9" fill="var(--red)" opacity=".85"/>`:''}</svg>${dop&&w>=10?`<p class="sub">Punto rojo: ${dop.t}.</p>`:'<p class="sub">Antes de las 10-12 SG el útero aún no se palpa por encima del pubis.</p>'}`};
+const EXPLO={t:'Exploración física',h:()=>`<h2>Exploración física de la gestante</h2><p class="lead">Qué explorar, cómo y desde qué semana, según el Proceso Asistencial. Escribe la semana o se toma de la FUR de la Visita 1.</p>
+ ${fs('¿Qué toca en esta semana?',`<div class="g">${inp('xsgw','Semana de gestación','number','min="4" max="42" inputmode="numeric"')}</div><div data-o="xsg"></div>`)}
+ ${fs('Altura del fondo uterino y dónde poner el Doppler',`<div data-o="xfun"></div><div class="scroll"><table><thead><tr><th>SG</th><th>Fondo uterino (orientativo)</th></tr></thead><tbody>${FUNDUS.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></div>`)}
+ ${fs('Cómo auscultar el latido fetal con Doppler',`<ol style="margin:0;padding-left:20px;display:grid;gap:6px">
+ <li>Explica lo que vas a hacer y pide permiso. Decúbito supino con la cabecera algo elevada o ligeramente lateralizada (después de la 20 SG, evita el decúbito supino prolongado).</li>
+ <li>Palpa el abdomen para localizar el fondo uterino y, desde la 28 SG, el dorso fetal.</li>
+ <li>Aplica gel. Entre las 12 y 16 SG, coloca la sonda en la línea media justo por encima del pubis, inclinada hacia abajo; más adelante, por debajo del fondo y, en el 3er trimestre, sobre el dorso fetal.</li>
+ <li>Desliza e inclina la sonda despacio. El latido fetal es un galope rápido; el soplo placentario es un silbido al ritmo del pulso materno.</li>
+ <li>Palpa a la vez el pulso radial materno para no confundirlo con el fetal.</li>
+ <li>Cuenta la frecuencia durante un minuto. Normal: <b>110-160 lpm</b>. Registra la frecuencia y si el ritmo es regular.</li>
+ <li>Si no lo encuentras antes de las 12 SG, tranquiliza y no insistas. Desde la 16 SG, si no se oye o la frecuencia está fuera de rango, comunica para valoración el mismo día.</li></ol>`)}
+ ${fs('Componentes de la exploración',`<div class="scroll"><table class="stack"><thead><tr><th>Qué</th><th>Cuándo</th><th>Cómo</th></tr></thead><tbody>${EXP.map(e=>`<tr><td><b>${e.t}</b></td><td>${e.q}</td><td>${e.c}</td></tr>`).join('')}</tbody></table></div>`)}
+ ${doc('El Proceso no recomienda la cardiotocografía de rutina para controlar el bienestar fetal. En un estudio con Doppler portátil en gestaciones de 14 SG o menos, el latido se detectó en el 67 % de las mujeres, y quienes lo oyeron llevaban de media 10,4 SG frente a 8,6 de quienes no (Piron-Dumitrascu, 2025; PMID 41798977, <a href="https://doi.org/10.4183/aeb.2025.142">doi:10.4183/aeb.2025.142</a>). Las referencias del Pinard (unas 20 SG), de los primeros movimientos (18-20 SG) y de la altura del fondo por semanas son clásicas de los manuales de obstetricia y orientativas. La altura uterina detecta mal los fetos pequeños (Heazell, 2019): una medida discordante lleva a ecografía, no a un diagnóstico.')}`};
+/* ---------- guía de analíticas ---------- */
+const ANA=[
+ {k:'1er trimestre',w:'9-11 SG',i:[['Hemograma completo','Hb < 11 g/dL: anemia. Hto < 33 %. VCM < 80 fL: microcitosis (ferropenia o hemoglobinopatía). Plaquetas < 150.000/µL: trombopenia; < 100.000, comunicar. Leucocitos hasta unos 15.000/µL pueden ser fisiológicos.'],['Glucemia basal','126 mg/dL o más: descartar diabetes pregestacional.'],['Grupo, Rh y Coombs indirecto','Rh negativo con Coombs negativo: anti-D en la 28 SG. Coombs positivo: derivar.'],['Proteinuria','+ o más: valorar con la TA.'],['Urocultivo','100.000 UFC/mL o más: bacteriuria, tratar y control.'],['Serologías','VIH, sífilis y HBsAg a todas. Rubéola y varicela si no hay inmunidad documentada.'],['Cribado combinado (si acepta)','PAPP-A y β-hCG libre junto con la translucencia nucal.']],r:["O'Sullivan en el 1er trimestre (factores de DMG)",'Función tiroidea (factores de riesgo)','VHC, Chagas, Zika o CMV (grupos de riesgo)','Chlamydia en menores de 30 años','Ferritina si la anemia es dudosa']},
+ {k:'2º trimestre',w:'24-28 SG',i:[["O'Sullivan (a todas)",'140 mg/dL o más: SOG de 100 g. SOG: 105-190-165-145 mg/dL; dos valores alterados = DMG.'],['Hemograma','Hb < 10,5 g/dL en la 28 SG: anemia.'],['Coombs indirecto (a todas)','En la 28 SG. Rh negativo no sensibilizada: anti-D 300 µg.']],r:["SOG directa si el O'Sullivan del 1T fue positivo con SOG normal",'Urocultivo de control si hubo bacteriuria']},
+ {k:'3er trimestre',w:'35-37 SG',i:[['Cultivo vagino-rectal de EGB','No hace falta si ya se aisló EGB en orina o hubo un hijo previo con infección por EGB.']],r:['Estudio de coagulación antes de la epidural: no de rutina']}];
+const NOR=['Serología de toxoplasma','Cribado de CMV (salvo contacto con niños pequeños)','Chlamydia, gonorrea o Trichomonas sin indicación','Función tiroidea sin factores de riesgo','Coagulación antes de la analgesia epidural','Cardiotocografía de rutina en bajo riesgo'];
+const ANALIT={t:'Analíticas',h:()=>`<h2>Analíticas que no pueden faltar</h2><p class="lead">Qué pedir en cada trimestre según el Proceso Asistencial y qué valores hacen actuar. En las visitas, al introducir cada resultado se interpreta solo.</p>
+ <div class="ana">${ANA.map(t=>`<section class="tri"><header><b>${t.k}</b><span>${t.w}</span></header><h3 class="h3">Imprescindibles</h3><ul class="must">${t.i.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul><h3 class="h3">Según riesgo</h3><ul class="opt">${t.r.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('')}</div>
+ ${fs('No se piden de rutina',`<div class="ch">${NOR.map(x=>`<span class="tag">${x}</span>`).join('')}</div>`)}
+ ${doc('Fuente principal: Proceso Asistencial Embarazo, Parto y Puerperio (actividades 3.14 a 3.18, 8.6, 9.4 a 9.9 y 12.6 y 12.7). Los cortes de hematocrito, VCM, plaquetas y leucocitos no los fija el Proceso: son los habituales en obstetricia y deben interpretarse con los rangos de tu laboratorio. La trombopenia gestacional leve (100.000-150.000/µL) es frecuente y suele ser benigna.')}`};
+/* ---------- inicio ---------- */
+const HITOS=[
+ {l:'ap',t:'Visita 1',a:8,b:10,go:1},{l:'pr',t:'Analítica 1T',a:9,b:11,go:2},{l:'ec',t:'Eco y cribado combinado',a:11,b:13.86,go:2},
+ {l:'ap',t:'Visita 16-18',a:16,b:18,go:3},{l:'ec',t:'Eco morfológica',a:18,b:20.86},{l:'ap',t:'Visita 24-26',a:24,b:26,go:4},
+ {l:'pr',t:"O'Sullivan, hemograma, Coombs",a:24,b:28,go:4},{l:'pr',t:'dTpa y anti-D',a:27,b:28,go:4},{l:'ap',t:'Resultados 28-30',a:28,b:30,go:4},
+ {l:'ec',t:'Eco 3er trimestre',a:34,b:36},{l:'ap',t:'Visita 35-37',a:35,b:37},{l:'pr',t:'Cultivo EGB',a:35,b:37,go:5}];
+const LANES=[['ap','Visitas en AP'],['pr','Pruebas y vacunas'],['ec','Ecografías (obstetricia)']];
+OUT.tl=()=>{const s=sgAt(today()),w=s?s.w+s.d/7:null;const pc=x=>(x/42*100).toFixed(2)+'%';
+ return `<div class="tl">${LANES.map(([k,n])=>`<div class="lane"><span class="ln">${n}</span><div class="track">${HITOS.filter(h=>h.l===k).map(h=>`<span class="blk ${k}" style="left:${pc(h.a)};width:${pc(Math.max(h.b-h.a,0.7))}" title="${h.t}: ${h.a}-${Math.floor(h.b)} SG"></span>`).join('')}</div></div>`).join('')}
+ <div class="lane"><span class="ln"></span><div class="track axis">${[0,8,12,16,20,24,28,32,36,40].map(x=>`<span style="left:${pc(x)}">${x}</span>`).join('')}${w!=null&&w<=42?`<i class="now" style="left:${pc(w)}"><b>Hoy ${s.t}</b></i>`:''}</div></div></div>`};
+OUT.prox=()=>{const f=fppB();if(!f)return '<p class="sub">Rellena la FUR en la Visita 1 para ver aquí las fechas de cada hito y la semana actual.</p>';const hoy=pd(today());const at=x=>addD(f,Math.round(x*7)-280);
+ const L=HITOS.map(h=>({...h,d1:at(h.a),d2:at(h.b)})).filter(h=>h.d2>=hoy).slice(0,4);
+ if(!L.length)return '<p class="sub">Todos los hitos del calendario han pasado.</p>';
+ return `<div class="prox">${L.map(h=>`<div class="pc ${h.l}"><b>${h.t}</b><span>${fd(h.d1)} – ${fd(h.d2)}</span><span class="sub">${h.a}-${Math.floor(h.b)}${h.b%1?'+6':''} SG</span></div>`).join('')}</div>`};
+OUT.resumen=()=>{const c=C(),s=sgAt(today()),r=R2();const ch=[];
+ ch.push(['SG hoy',s?s.t:'—']);ch.push(['FPP',fppB()?fd(fppB()):'—']);ch.push(['IMC inicial',c.imc?dec(c.imc):'—']);ch.push(['Rh',v('lrh')?v('lrh').replace('Rh ',''):'—']);
+ const al=[];if(c.ca.length)al.push(c.ca.length+' criterio'+(c.ca.length>1?'s':'')+' de cuidados adicionales');if(r.pe!=='bajo'&&(num('G')!=null))al.push('preeclampsia: riesgo '+r.pe);if(c.dmg.length)al.push('riesgo de DMG');if(c.tvp.length>=3)al.push(c.tvp.length+' factores de TVP');if(v('lrh')==='Rh negativo')al.push('Rh negativo: anti-D en la 28 SG');
+ return `<div class="chips">${ch.map(([a,b])=>`<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join('')}</div>${al.length?`<div class="res warn"><b>A tener en cuenta</b><ul>${al.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>`:''}`};
+const SECS=[[1,'Visita 1','8-10 SG','Acogida, antecedentes, escalas, cribados y plan de cuidados.'],[2,'Resultados y 11-13+6','Analítica 1T','Interpretación de la analítica, ecografía y riesgos de preeclampsia y feto pequeño.'],[3,'Visita 16-18','2º trimestre','Seguimiento, auscultación fetal y pruebas pendientes.'],[4,'Visita 24-28','2º-3er trimestre',"O'Sullivan, anemia, anti-D, vacunas y EPDS."],[5,'Analíticas','Guía','Qué pedir en cada trimestre y valores de referencia.'],[6,'Exploración física','Guía','Latido fetal, altura uterina y qué explorar cada semana.'],[7,'Calculadoras','Herramientas','Edad gestacional, FPP, IMC, cafeína, UBE y más.']];
+const HOME={t:'Inicio',h:()=>`<h2>Seguimiento del embarazo, de un vistazo</h2><p class="lead">Elige una visita o una guía. Lo que registres en una visita se usa en las demás: la FUR, el peso, el Rh o los riesgos.</p>
+ ${fs('Calendario del embarazo',`<div data-o="tl"></div><div class="leg"><span><i class="sw ap"></i>Visitas en AP</span><span><i class="sw pr"></i>Pruebas y vacunas</span><span><i class="sw ec"></i>Ecografías</span></div><h3 class="h3">Próximos hitos</h3><div data-o="prox"></div>`)}
+ ${fs('La gestante',`<div data-o="resumen"></div>`)}
+ <div class="cards">${SECS.map(([i,t,k,d])=>`<button type="button" class="card" data-go="${i}"><span class="ck">${k}</span><b>${t}</b><span>${d}</span><span class="go">Abrir</span></button>`).join('')}</div>`};
+/* ---------- motor ---------- */
+const VISITS=[{t:'Inicio',s:[HOME],r:null},{t:'Visita 1 · 8-10 SG',s:STEPS,r:rep},{t:'Resultados y 11-13+6 SG',s:V2,r:rep2},{t:'16-18 SG',s:V3,r:rep3},{t:'24-28 SG',s:V4,r:rep4},{t:'Analíticas',s:[ANALIT],r:null},{t:'Exploración física',s:[EXPLO],r:null},{t:'Calculadoras',s:[CALC],r:null}];
+let vi=0,cur=0;
+const ST=()=>VISITS[vi].s,RP=()=>VISITS[vi].r?VISITS[vi].r():'',setRep=()=>{const t=$('#rep');if(t&&VISITS[vi].r)t.value=RP()},last=()=>cur===ST().length-1;
+const live=()=>{document.querySelectorAll('[data-o]').forEach(e=>{const[n,...a]=e.dataset.o.split(':');e.innerHTML=OUT[n](...a)})};
+const visR=()=>{};
+const navR=()=>{const L=ST();$('#nav').innerHTML=VISITS.map((x,j)=>`<li><button type="button" class="vh ${j===vi?'on':''}" data-v="${j}" aria-expanded="${j===vi}">${x.t}</button>${j===vi&&x.s.length>1?'<ol>'+x.s.map((s,i)=>`<li><button type="button" data-s="${i}" class="st ${i===cur?'on':i<cur?'done':''}" ${i===cur?'aria-current="step"':''}><i>${i+1}</i>${s.t}</button></li>`).join('')+'</ol>':''}</li>`).join('');$('#pbar').style.width=((cur+1)/L.length*100)+'%';$('#mlab').innerHTML='<b>'+VISITS[vi].t+'</b>'+(L.length>1?'Paso '+(cur+1)+' de '+L.length+': '+L[cur].t:'')};
+const menu=o=>{$('#menu').classList.toggle('open',o);$('#mbtn').setAttribute('aria-expanded',o);if(o)$('#mclose').focus()};
+$('#mbtn').onclick=()=>menu(true);$('#mclose').onclick=()=>menu(false);$('#ov').onclick=()=>menu(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+const show=(i,scroll)=>{cur=i;$('#step').innerHTML=(S.ej?'<p class="sub">Caso simulado de ejemplo, con datos inventados.</p>':'')+ST()[i].h();live();navR();visR();$('#prev').disabled=i===0;$('#next').textContent=vi===0?'Empezar por la Visita 1':!VISITS[vi].r?'Volver al inicio':last()?(vi<VISITS.length-1?'Ir a la siguiente visita':'Volver al inicio'):'Siguiente';setRep();if(scroll)$('main').scrollIntoView({block:'start'})};
+const redraw=()=>{const y=scrollY;show(cur);scrollTo(0,y)};
+const REDRAW=['tab','w1','w2','vgRes','vgPriv','asVida','cc1t'];
+$('#step').addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.g){const k=t.dataset.g,a=A(k).filter(x=>x!==t.value);if(t.checked)a.push(t.value);S[k]=a;if(/dx\d$/.test(k)||k==='asVida')return redraw()}
+ else if(t.dataset.neg){const k=t.dataset.neg,a=A(k).filter(x=>x!==t.value);if(!t.checked)a.push(t.value);S[k]=a}
+ else if(t.dataset.k&&t.type==='radio'){S[t.dataset.k]=t.value;if(REDRAW.includes(t.dataset.k))return redraw()}
+ live();if(!t.closest('.rep'))setRep()});
+$('#step').addEventListener('input',e=>{const t=e.target;if(t.dataset.k&&t.type!=='radio'){S[t.dataset.k]=t.value;live();setRep()}});
+$('#step').addEventListener('click',async e=>{
+ const go=e.target.closest('[data-go]');if(go){vi=+go.dataset.go;show(0,true);return}
+ if(e.target.id==='regen'){$('#rep').value=RP();$('#cpm').textContent='Regenerado.'}
+ if(e.target.id==='copy'){const ta=$('#rep');try{await navigator.clipboard.writeText(ta.value);$('#cpm').textContent='Copiado.'}catch(_){ta.focus();ta.select();try{document.execCommand('copy');$('#cpm').textContent='Copiado.'}catch(__){$('#cpm').textContent='Selecciona el texto y cópialo manualmente.'}}}
+});
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v!=null){vi=+b.dataset.v;show(0,true);if(VISITS[vi].s.length>1&&innerWidth<=900)return}else show(+b.dataset.s,true);menu(false)});
+$('#prev').onclick=()=>cur>0&&show(cur-1,true);
+$('#next').onclick=()=>{if(!last())return show(cur+1,true);vi=!VISITS[vi].r?(vi===0?1:0):(VISITS[vi+1]&&VISITS[vi+1].r?vi+1:0);show(0,true)};
+$('#docente').onchange=e=>document.body.classList.toggle('docente',e.target.checked);
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight'&&!last())show(cur+1);if(e.key==='ArrowLeft'&&cur>0)show(cur-1)});
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const reset=()=>{for(const k in S)delete S[k];S.fecha=S.rfecha=S.qfecha=S.xfecha=today();S.ident=[];S.nota=['Añadir al pie la nota de guía formativa']};
+$('#nueva').onclick=()=>{reset();vi=0;show(0,true)};
+$('#ejemplo').onclick=()=>{reset();const f=addD(new Date(),-65);
+ Object.assign(S,{prof:'Enfermera',ident:['Identificación inequívoca con tres códigos (nombre y apellidos, fecha de nacimiento y NUHSA)'],edad:'37',acomp:'su pareja',idioma:'Habla español',fur:iso(f),menar:'12',fmD:'5',fmC:'28',fmReg:'Regulares',G:'2',P:'1',Ab:'0',Ce:'0',V:'1',mult:'No',plan:'planificado',acept:'deseado y aceptado',smPrev:'No refiere',med:'Ácido fólico 400 µg/día desde hace 2 meses',conc:['Conciliación de la medicación realizada'],prof2:'Administrativa',riesgoLab:'sedestación prolongada',apoyo:'Buen apoyo familiar y social',alim:'Equilibrada',ejer:'Ocasional',cafe:'No',vRub:'Documentada',vVar:'No documentada',vVHB:'Documentada',vTd:'Correcta',tab:'Fumadora',pasivo:'Sí',cig:'6',fa0:'1',fa1:'0',fa2:'1',fa3:'0',fa4:'0',fa5:'0',ri0:'1',ri1:'3',ri2:'2',ri3:'2',au0:'1',au1:'0',au2:'0',ta0:'0',ta1:'0',ta2:'1',ta3:'0',alcAct:'No',hig:['Higiene de manos previa a la exploración','Consentimiento verbal para pesar y tallar'],tas:'118',tad:'72',peso:'78',talla:'162',sint:['Náuseas o vómitos'],w1:'No',w2:'No',ga0:'1',ga1:'1',ep0:'0',ep1:'1',ep2:'1',ep3:'1',ep4:'0',ep5:'1',ep6:'0',ep7:'0',ep8:'0',ep9:'0',vgPriv:'Entrevista a solas, en privado',vgRes:'Negativo',mgf:'No procede (sin factores de riesgo)',dmg:['DM en familiar de 1er grado'],cc1tInfo:['Se informa del objetivo e implicaciones del CC1T y se facilita el consentimiento informado'],cc1t:'Acepta',edu:['Ejercicio físico regular, leve-moderado','Dieta saludable y ganancia de peso','Riesgos del tabaco y del humo ambiental','Abstención de alcohol (TEAF/SAF)','Prevención de toxoplasmosis','Seguridad alimentaria (listeria, anisakis, salmonela, triquina)','Vacunación en el embarazo (gripe, tosferina, COVID-19)'],supl:['Ácido fólico 400 µg/día (1er trimestre)'],der:['Matrona','Odontología (al menos una visita en el 1er trimestre)','Programa de deshabituación tabáquica','Obstetricia (cuidados adicionales)'],dx0:['Incluir este diagnóstico'],nic0:['[5510] Educación para la salud','[1100] Manejo de la nutrición'],noc0:['[1855] Conocimiento: estilo de vida saludable','[1612] Control de peso'],dx2:['Incluir este diagnóstico'],nic2:['[1450] Manejo de las náuseas'],noc2:['[1618] Control de náuseas y vómitos'],dse:['Apertura y cumplimentación del Documento de Salud de la Embarazada (DSE)','Información a la gestante y acompañante del resultado de la visita'],
+ rfecha:iso(addD(f,86)),rid:['Identificación inequívoca de la persona'],hb1:'10.6',hto:'32.4',vcm:'76',plq:'212',leu:'9.8',fer:'18',gluc:'84',lgr:'A',lrh:'Rh negativo',lco:'Negativo',lpr:'Negativa',luc:'Negativo',lvih:'Negativo',lsif:'Negativo',lvhb:'Negativo',lrub:'Inmune',lvar:'No inmune',lvhc:'No solicitada',lcha:'No solicitada',lcmv:'No solicitada',lclam:'No solicitada',os1:'128',rlcc:'62',rfetos:'Único',rlat:'Presente',ccr:'Bajo riesgo',papp:'0.9',redu:['Explicación de los resultados de la analítica','Sesiones de preparación para una gestación saludable (8-12 SG)','Contacto con prevención de riesgos laborales de su empresa'],rder:['Medicina de familia'],rplan:'Se mantiene el plan de la Visita 1 y se añade educación sobre la toma de hierro',rdse:['Registro en el DSE','Información a la gestante y acompañante del resultado de la visita'],
+ qfecha:iso(addD(f,115)),qid:['Identificación inequívoca de la persona','Higiene de manos y uso correcto de guantes'],qanam:'Se encuentra bien, han cedido las náuseas. Ha reducido a 3 cigarrillos al día',qtas:'116',qtad:'70',qpeso:'80',qfcf:'148',qvg:'Cribado previo registrado, sin incidencias',qaas:'No procede',qedu:['Beneficios de la lactancia materna','Movimientos fetales normales y cambios de patrón','Signos de alarma y cuándo acudir a urgencias'],qdx0:['Incluir este diagnóstico'],qnic0:['[5510] Educación para la salud'],qnoc0:['[1800] Conocimiento: lactancia materna'],qdse:['Registro en el DSE'],
+ xfecha:iso(addD(f,176)),xid:['Identificación inequívoca de la persona','Higiene de manos y uso correcto de guantes'],xanam:'Sin incidencias. Ha dejado de fumar hace 3 semanas',xtas:'120',xtad:'74',xpeso:'84.5',xfcf:'140',xau:'25',xmov:'Normal',xvg:'Cribado realizado en esta visita, negativo',e20:'0',e21:'1',e22:'1',e23:'1',e24:'1',e25:'1',e26:'0',e27:'1',e28:'0',e29:'0',xvac:['dTpa administrada o citada (preferiblemente 27-28 SG)','Gripe (campaña anual, cualquier trimestre)'],hb2:'10.9',hto2:'33.1',vcm2:'81',plq2:'168',os2:'152',sgb0:'88',sgb1:'176',sgb2:'150',sgb3:'118',lco2:'Negativo',xantid:'Citada',xparto:['Se informa de las opciones de parto y sus implicaciones','Se ofrece elaborar el Plan de Parto y Nacimiento'],xedu:['Dormir de lado con almohadas a partir de la 28 SG','Sesiones de preparación al nacimiento y crianza (28-36 SG)'],xdx0:['Incluir este diagnóstico'],xnic0:['[6530] Manejo de la inmunización/vacunación','[6960] Cuidados prenatales'],xnoc0:['[1900] Conducta de vacunación','[1817] Conocimiento: parto y alumbramiento'],xdse:['Registro en el DSE','Información a la gestante y acompañante del resultado de la visita']});
+ S.ej=1;show(0,true)};
+reset();show(0);
+}
+</script>
+</body>
+</html>
